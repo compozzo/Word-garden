@@ -657,6 +657,63 @@
   }
   .hang-hintbox .pic{width:88px;height:66px;flex:0 0 auto;border-radius:10px;overflow:hidden;background:#eef8ff}
   .hang-hintbox .pic svg{width:100%;height:100%}
+
+  /* ---------- 🎤 스피치 콘테스트 ---------- */
+  .stage-card.speech{background:linear-gradient(120deg,#f2ecff,#fbf8ff)}
+  .stage-card.speech .ico{background:#ece2ff}
+  .stage-list [hidden], .cat-select [hidden], .sp-body [hidden]{display:none !important}
+  /* the speech category is the last one, so it gets the whole row on Home */
+  .cat-pill.wide{grid-column:1 / -1}
+  #scr-speech [hidden]{display:none !important}
+  .sp-bar{display:flex;align-items:center;gap:6px}
+  .sp-bar .btn{flex:1 1 auto;padding:11px 6px;font-size:12.5px}
+  .sp-bar .chip-btn{flex:0 0 auto;padding:9px 10px;font-size:11.5px}
+  .sp-bar .chip-btn:disabled{opacity:.42}
+  .sp-bar .chip-btn.on{background:var(--green-soft);border-color:#bfe6cf;color:#2f7a52}
+  .sp-rates{display:flex;gap:5px}
+  .rate-pill{
+    flex:1;padding:7px 3px;border-radius:999px;background:#fff;border:1.5px solid var(--line);
+    box-shadow:var(--shadow-sm);font-size:11px;font-weight:800;color:var(--ink-soft);
+    white-space:nowrap;letter-spacing:-.4px;line-height:1.2;
+  }
+  .rate-pill.on{background:linear-gradient(120deg,#eaf3ff,#f2fdf6);border-color:#a5c7e8;color:#2c6089}
+  .sp-now{min-height:15px;font-size:11.5px;font-weight:800;color:#2c6089;text-align:center;letter-spacing:-.2px}
+  .sp-body{display:flex;flex-direction:column;gap:10px}
+  .sp-card{
+    background:#fff;border:1px solid rgba(47,58,74,.08);border-radius:var(--r-lg);
+    box-shadow:var(--shadow);padding:12px 11px 13px;display:flex;flex-direction:column;gap:6px;
+  }
+  .sp-head{display:flex;align-items:center;gap:6px;padding:0 2px 2px}
+  .sp-scene{
+    font-size:11.5px;font-weight:900;color:#2c6089;background:#eaf3ff;border-radius:999px;
+    padding:4px 10px;letter-spacing:-.3px;white-space:nowrap;
+  }
+  .sp-head .tools{margin-left:auto;display:flex;gap:5px}
+  .sp-head .chip-btn{padding:5px 9px;font-size:10.5px}
+  .sp-line{display:flex;align-items:flex-start;gap:7px;padding:6px 5px;border-radius:12px;transition:background .2s,box-shadow .2s}
+  .sp-line .say{
+    flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#eef9f1;border:1px solid #cfe9db;
+    font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;
+  }
+  .sp-line .en{flex:1;min-width:0;font-size:15px;line-height:1.55;font-weight:700;color:#33414f;letter-spacing:-.1px;word-break:break-word}
+  .sp-line.on{background:#fffbe8;box-shadow:inset 0 0 0 1.5px #ffe0a3}
+  .sp-line.on .say{background:#ffe9a8;border-color:#f0c65e}
+  .sp-line .blank{
+    display:inline-block;min-width:66px;border-bottom:2.5px solid #9ecfe8;color:#b4632f;
+    font-weight:900;text-align:center;line-height:1.25;padding:0 3px;
+  }
+  .sp-line .blank.on{color:#2f7a52;border-color:#8fd6a6}
+  .sp-line.peek .en{color:#5b6b7f;font-weight:700}
+  .sp-ell{color:#93a0b1;font-weight:900}
+  .sp-ko{
+    border-top:1px dashed #e2e9f0;margin-top:2px;padding:8px 4px 0;font-size:12.5px;
+    line-height:1.6;font-weight:700;color:#2f7a52;display:flex;flex-direction:column;gap:4px;
+  }
+  .sp-ko span{display:block}
+  .sp-tip{
+    font-size:11.5px;line-height:1.5;font-weight:700;color:var(--ink-faint);background:#f6fafd;
+    border:1px dashed #dbe6f0;border-radius:12px;padding:8px 11px;
+  }
   @media (prefers-reduced-motion: reduce){
     *{animation-duration:.001s!important;transition-duration:.001s!important}
   }
@@ -709,6 +766,11 @@
       <button class="stage-card test" data-go="test">
         <span class="ico">🧩</span>
         <span class="txt"><span class="name">Test Stage</span><span class="desc">9장 카드로 짝을 맞춰요</span></span>
+        <span class="chev">›</span>
+      </button>
+      <button class="stage-card speech" data-go="speech" id="btnSpeechGo" hidden>
+        <span class="ico">🎤</span>
+        <span class="txt"><span class="name">스피치 연습</span><span class="desc" id="speechCardDesc">대본을 듣고 문장으로 외워요</span></span>
         <span class="chev">›</span>
       </button>
       <div class="row2">
@@ -961,6 +1023,38 @@
       <button class="primary" id="btnHangNext" hidden>다음 문제 →</button>
     </div>
   </section>
+
+  <!-- ===== 🎤 SPEECH CONTEST ===== -->
+  <section class="screen" id="scr-speech">
+    <div class="screen-head">
+      <button class="round-btn" data-go="home">‹</button>
+      <div><div class="title">🎤 스피치 콘테스트</div><div class="sub notranslate" id="speechSub" translate="no">An Jung-geun</div></div>
+    </div>
+
+    <div class="sp-bar">
+      <button class="btn go" id="btnSpeechPlay">▶ 전체 듣기</button>
+      <button class="chip-btn" id="btnSpeechPause" disabled>⏸ 일시정지</button>
+      <button class="chip-btn" id="btnSpeechStop" disabled>⏹ 정지</button>
+    </div>
+    <div class="sp-rates" id="speechRates">
+      <button type="button" class="rate-pill" data-rate="0.75">0.75x 천천히</button>
+      <button type="button" class="rate-pill" data-rate="0.9">0.9x 보통</button>
+      <button type="button" class="rate-pill" data-rate="1.05">1.05x 자연스럽게</button>
+    </div>
+    <div class="sp-now" id="speechNow"></div>
+
+    <div class="seg" id="speechModes">
+      <button type="button" data-smode="full" class="on">전체 대본</button>
+      <button type="button" data-smode="blank">핵심 빈칸</button>
+      <button type="button" data-smode="first">첫 단어 힌트</button>
+    </div>
+
+    <div class="sp-tip" id="speechTip">문장 옆 🔊을 눌러 한 줄씩 듣고, 문단의 🇰🇷 뜻을 눌러 우리말을 확인해요.</div>
+
+    <div class="sp-body" id="speechBody"></div>
+
+    <button class="primary ghost" id="btnSpeechWords">🃏 스피치 단어 카드로 익히기</button>
+  </section>
 </div>
 
 <!-- ===== STICKER BOOK ===== -->
@@ -1071,7 +1165,8 @@
     '.word-chip',
     '.word-row .w', '.word-row .m',
     '.stick-item .w',
-    '.game-en', '.story-text', '.choice', '.hang-blanks .b'
+    '.game-en', '.story-text', '.choice', '.hang-blanks .b',
+    '.sp-line .en', '#speechSub'
   ].join(',');
   function markEnglish(root) {
     $$(ENGLISH_SELECTORS, root || document).forEach(n => {
@@ -5902,6 +5997,216 @@
     }
   ];
 
+  /* =========================================================================
+     🎤 스피치 콘테스트 — 이엘의 영어 스피치 대본 "An Jung-geun"
+     A speech pack is an ordinary word pack (sixteen key words with two
+     pictures each, so Learn Stage, Test Stage and 놀이 마당 all work on it)
+     plus a `speech` script: paragraphs of sentences, each with its Korean
+     meaning. 스피치 연습 reads the script aloud sentence by sentence and can
+     hide it behind blanks or first-word hints for memorising.
+     A new speech is one more entry in SPEECH_PACK_DEFS: words + paras.
+     ========================================================================= */
+  const SPEECH_PACK_DEFS = [
+    {
+      id: 'sp-anj',
+      label: '안중근',
+      short: '안중근',
+      emoji: '🎤',
+      /* keyStems: the words the 핵심 빈칸 mode blinks out, matched by prefix
+         so sacrificed/sacrificed and admire/admire are caught by one stem */
+      keyStems: ['historical', 'figure', 'hero', 'biograph', 'period', 'wealthy', 'control',
+        'independen', 'freedom', 'risk', 'homeland', 'admir', 'courag', 'sacrific', 'impact', 'brave'],
+      speech: {
+        title: 'An Jung-geun',
+        speaker: 'Yiel Cho',
+        paras: [
+          {
+            name: '도입',
+            sentences: [
+              ['Hello, everyone!', '여러분, 안녕하세요!'],
+              ['My name is Yiel, and today I\'d like to talk about an important Korean historical figure named An Jung-geun.',
+                '제 이름은 이엘입니다. 오늘은 안중근이라는, 한국의 중요한 역사적 인물에 대해 이야기하고 싶습니다.'],
+              ['He was a Korean man who became a hero to many people in Korea.',
+                '그는 많은 한국 사람에게 영웅이 된 한국인입니다.'],
+              ['I chose him because he was my favorite character in a biographical movie about his life that I watched.',
+                '그의 생애를 다룬 전기 영화를 보고 그가 가장 좋아하는 인물이 되어서, 그를 골랐습니다.']
+            ]
+          },
+          {
+            name: '어린 시절',
+            sentences: [
+              ['First, let me tell you a little about his life.',
+                '먼저, 그의 삶에 대해 조금 이야기해 볼게요.'],
+              ['An Jung-geun was born on September 2nd, 1879, during the late Joseon period.',
+                '안중근은 1879년 9월 2일, 조선 후기에 태어났습니다.'],
+              ['He grew up in a wealthy family and studied hard from a young age.',
+                '그는 부유한 집안에서 자랐고, 어릴 때부터 열심히 공부했습니다.']
+            ]
+          },
+          {
+            name: '독립운동',
+            sentences: [
+              ['During a time when Japan was trying to take control of Korea, he joined the movement for Korean independence and fought for his country\'s freedom.',
+                '일본이 한국을 지배하려 하던 시기에, 그는 한국의 독립 운동에 참여해 조국의 자유를 위해 싸웠습니다.'],
+              ['He was willing to risk his own life because he wanted to protect his homeland and its people.',
+                '그는 조국과 그곳 사람들을 지키고 싶어서 기꺼이 자기 목숨을 걸었습니다.']
+            ]
+          },
+          {
+            name: '존경하는 마음',
+            sentences: [
+              ['I really admire An Jung-geun because of his courage.',
+                '저는 그의 용기 때문에 안중근을 정말 존경합니다.'],
+              ['He sacrificed himself to save Korea, and his actions made an impact on Korean history.',
+                '그는 한국을 구하기 위해 자신을 희생했고, 그의 행동은 한국 역사에 큰 영향을 남겼습니다.'],
+              ['From his life, I learned that we should care about our country, help one another, and stand up for what we believe in.',
+                '그의 삶에서 우리는 나라를 아끼고, 서로 돕고, 믿는 바를 위해 맞서야 한다는 것을 배웠습니다.'],
+              ['I also learned how important it is to work hard.',
+                '열심히 하는 것이 얼마나 중요한지도 배웠습니다.']
+            ]
+          },
+          {
+            name: '마무리',
+            sentences: [
+              ['So, why do I think An Jung-geun is such an important person?',
+                '그렇다면 왜 제가 안중근을 그렇게 중요한 인물이라고 생각할까요?'],
+              ['I believe Korea might be very different today without the hard work of people like him.',
+                '그와 같은 사람들의 노력이 없었다면 오늘날의 한국은 아주 달랐을 것이라고 생각합니다.'],
+              ['That\'s why I admire him so much.',
+                '그래서 제가 그를 그렇게 존경하는 것입니다.'],
+              ['One day, I hope I can become as brave and strong as he was.',
+                '언젠가는 그처럼 용감하고 강한 사람이 되기를 바랍니다.'],
+              ['Thank you for listening!', '들어 주셔서 감사합니다!']
+            ]
+          }
+        ]
+      },
+      words: [
+        {
+          word: 'historical', pos: 'adjective', en: 'Relating to history and to the past', ko: '역사적인, 역사의',
+          art: [
+            ['paper', [['scroll', 132, 116, 1.5], ['clock', 228, 96, 1.1], ['sparkle', 66, 62, .7]], '옛일을 적어 둔 두루마리예요'],
+            ['sky', [['temple', 150, 152, 1.2], ['sun', 66, 42, .9], ['bird', 242, 54]], '아주 오래전 시대의 건물이에요']
+          ]
+        },
+        {
+          word: 'figure', pos: 'noun', en: 'An important person', ko: '인물',
+          art: [
+            ['paper', [['photo', 132, 112, 1.5], ['sparkle', 216, 70, .8], ['heart', 252, 98, .8]], '사람들 기억에 남는 인물의 사진이에요'],
+            ['city', [['medal', 138, 116, 1.3], ['kidStand', 228, 152, .8, '#ffd166', {}], ['star', 72, 54, .8]], '상을 받을 만큼 중요한 사람이에요']
+          ]
+        },
+        {
+          word: 'hero', pos: 'noun', en: 'A person people admire for brave and good deeds', ko: '영웅',
+          art: [
+            ['sky', [['kidStand', 146, 152, .95, '#ffd166', { arms: 'up' }], ['star', 232, 56, 1.1], ['sparkle', 76, 64, .8]], '용감한 일을 해 낸 사람을 영웅이라 해요'],
+            ['city', [['helper', 132, 152, 1], ['medal', 214, 108, 1.1], ['heart', 266, 72, .8]], '사람들을 도와 영웅이 되었어요']
+          ]
+        },
+        {
+          word: 'biographical', pos: 'adjective', en: 'Telling the story of a person\'s life', ko: '전기(일대기)의',
+          art: [
+            ['paper', [['openbook', 132, 114, 1.4], ['clock', 230, 84, .9], ['sparkle', 68, 60, .6]], '한 사람의 일생을 담은 책이에요'],
+            ['indoor', [['easel', 134, 138, 1.2], ['smiley', 224, 92, .9], ['scroll', 66, 74, .7]], '그 사람의 삶을 글로 그려 낸 이야기예요']
+          ]
+        },
+        {
+          word: 'period', pos: 'noun', en: 'A length of time in history', ko: '시대, 시기',
+          art: [
+            ['night', [['clock', 152, 112, 1.5], ['calendarSheet', 244, 86, .9], ['star', 66, 48, .6]], '어느 한동안의 시간을 가리켜요'],
+            ['sky', [['temple', 150, 150, 1.1], ['clock', 248, 88, .8], ['sun', 66, 40, .9]], '조선 시대 같은 오래된 시기예요']
+          ]
+        },
+        {
+          word: 'wealthy', pos: 'adjective', en: 'Having a lot of money and things', ko: '부유한, 넉넉한',
+          art: [
+            ['indoor', [['house', 178, 148, 1.4], ['coin', 108, 120, 1.1], ['gem', 248, 112, 1]], '돈과 재산이 많은 집안이에요'],
+            ['city', [['house', 124, 150, 1.3], ['coin', 212, 142, 1], ['wallet', 268, 112, 1]], '넉넉하게 살 수 있는 형편이에요']
+          ]
+        },
+        {
+          word: 'control', pos: 'noun', en: 'Power to make someone or something do what you want', ko: '지배, 통제',
+          art: [
+            ['paper', [['target', 134, 112, 1.3], ['magnet', 214, 92, 1], ['key', 74, 86, .9]], '마음대로 다스리는 힘이에요'],
+            ['city', [['wall', 140, 142, 1.1], ['flag', 232, 88, 1], ['key', 80, 84, .9]], '남의 땅을 마음대로 다스려요']
+          ]
+        },
+        {
+          word: 'independence', pos: 'noun', en: 'Freedom from another country\'s rule', ko: '독립',
+          art: [
+            ['sky', [['flag', 148, 140, 1.8], ['sparkle', 238, 58, .9], ['bird', 68, 46]], '우리 힘으로 나라를 세우는 것이에요'],
+            ['meadow', [['kidStand', 118, 152, .9, '#ffd166', { arms: 'up' }], ['flag', 212, 142, 1.3], ['heart', 274, 68, .8]], '스스로 선 나라를 기뻐해요']
+          ]
+        },
+        {
+          word: 'freedom', pos: 'noun', en: 'The right to live, speak and act as you wish', ko: '자유',
+          art: [
+            ['sky', [['bird', 112, 76], ['bird', 196, 52], ['sun', 266, 38, .9], ['cloud', 72, 50, .9]], '하늘을 마음대로 나는 새처럼 자유로워요'],
+            ['meadow', [['kidJump', 152, 118, .95, '#8fc9ff'], ['balloon', 232, 68, .9], ['sparkle', 72, 66, .7]], '하고 싶은 것을 마음껏 해요']
+          ]
+        },
+        {
+          word: 'risk', pos: 'verb', en: 'To put something precious in danger', ko: '걸다, 위험을 무릅쓰다',
+          art: [
+            ['paper', [['dice', 140, 112, 1.5], ['qmark', 224, 80, 1], ['bolt', 70, 66, .8, '#e8563f']], '위험할 수도 있는 일에 나서는 것이에요'],
+            ['meadow', [['ropeTaut', 150, 104, 1.3], ['kidStand', 238, 152, .8, '#8fc9ff', {}], ['stink', 84, 74, .6, '#c9d6e2']], '목숨을 걸 만큼 위험한 일이에요']
+          ]
+        },
+        {
+          word: 'homeland', pos: 'noun', en: 'The country where you were born and raised', ko: '조국, 고향 나라',
+          art: [
+            ['sky', [['mountains', 150, 148, 1.05], ['sun', 264, 32, .9], ['flag', 58, 66, 1]], '내가 태어나 자란 나라의 산과 들이에요'],
+            ['meadow', [['house', 118, 150, 1.2], ['flag', 212, 140, 1.2], ['heart', 268, 68, .8]], '고향 집이 있는 나라예요']
+          ]
+        },
+        {
+          word: 'admire', pos: 'verb', en: 'To respect and like someone very much', ko: '존경하다, 동경하다',
+          art: [
+            ['paper', [['smiley', 136, 108, 1.3], ['heart', 214, 74, 1.1], ['star', 66, 58, .8]], '마음속으로 존경하며 바라봐요'],
+            ['city', [['medal', 136, 114, 1.2], ['kidStand', 226, 152, .8, '#ffb3c7', {}], ['sparkle', 76, 58, .7]], '멋진 사람을 보며 본받고 싶어 해요']
+          ]
+        },
+        {
+          word: 'courage', pos: 'noun', en: 'The strength to do something even when you are afraid', ko: '용기',
+          art: [
+            ['meadow', [['kidStand', 146, 152, .95, '#ffd166', { arms: 'up' }], ['heart', 228, 82, 1.2], ['bolt', 84, 66, .8, '#ffd166']], '무서워도 해내는 힘이에요'],
+            ['night', [['kidStand', 148, 152, .9, '#8fc9ff', { arms: 'up' }], ['star', 228, 56, 1], ['moon', 80, 50, 1]], '어두운 밤에도 겁내지 않아요']
+          ]
+        },
+        {
+          word: 'sacrifice', pos: 'verb', en: 'To give up something precious for other people', ko: '희생하다',
+          art: [
+            ['paper', [['heart', 146, 92, 1.5, '#ff9fb2'], ['arrowDown', 214, 78, .9, '#e8727f'], ['kidStand', 82, 152, .8, '#8fc9ff', {}]], '내 것을 아낌없이 내놓는 것이에요'],
+            ['meadow', [['helper', 136, 152, 1], ['heart', 214, 82, 1.1], ['smiley', 74, 98, .9, 'sad']], '남을 위해 내가 힘든 일을 맡아요']
+          ]
+        },
+        {
+          word: 'impact', pos: 'noun', en: 'A strong effect on people or on history', ko: '영향, 충격',
+          art: [
+            ['paper', [['target', 136, 112, 1.5], ['bolt', 224, 82, 1, '#e8563f'], ['sparkle', 70, 60, .8]], '세상에 크게 울림을 주는 것이에요'],
+            ['water', [['drop', 146, 76, .9], ['waves', 150, 120, 1.4, '#9fd6ee'], ['qmark', 246, 66, .8]], '물결처럼 넓게 번지는 힘이에요']
+          ]
+        },
+        {
+          word: 'brave', pos: 'adjective', en: 'Not afraid of danger or pain', ko: '용감한',
+          art: [
+            ['paper', [['kidStand', 140, 152, .9, '#8fd4a0', { arms: 'up' }], ['bolt', 224, 72, .9, '#ffd166'], ['star', 74, 54, .7]], '무서운 일 앞에서도 씩씩해요'],
+            ['water', [['swimmer', 150, 118, 1, '#8fc9ff'], ['waves', 94, 100, 1, '#9fd6ee'], ['sun', 256, 36, .9]], '무서운 바다에도 뛰어들어요']
+          ]
+        }
+      ]
+    }
+  ];
+
+  /* a speech pack is a grade pack plus the script the 연습 screen recites */
+  function buildSpeechPack(def) {
+    const pk = buildGradePack(def);
+    pk.speech = def.speech;
+    pk.speech.keyStems = def.keyStems || [];
+    return pk;
+  }
+  const SPEECH_PACKS = SPEECH_PACK_DEFS.map(buildSpeechPack);
+
   /* The order below is the order the Home screen shows them in. */
   /* 베이직 and 600 start empty and are filled from data/toeic.json, so the pack
      strip can show them before the file has arrived. */
@@ -5914,7 +6219,8 @@
     .concat(HIGH_PACK_DEFS.map(buildGradePack))
     .concat(TOEIC_STUBS)
     .concat(TOEIC_PACK_DEFS.map(buildGradePack))
-    .concat(TRAVEL_PACK_DEFS.map(buildGradePack));
+    .concat(TRAVEL_PACK_DEFS.map(buildGradePack))
+    .concat(SPEECH_PACKS);
 
   /* Two levels on Home: a big category, then the packs inside it. */
   const CATEGORIES = [
@@ -5923,7 +6229,8 @@
     { id: 'mid', label: '중등단어', emoji: '📘', packs: ['m1', 'm2', 'm3'] },
     { id: 'high', label: '고등단어', emoji: '🎓', packs: ['h1', 'h2', 'h3'] },
     { id: 'toeic', label: '토익단어', emoji: '💼', packs: ['toeic1', 'toeic2', 'toeic3', 'toeic4'] },
-    { id: 'travel', label: '여행단어', emoji: '✈️', packs: ['tr1', 'tr2', 'tr3', 'tr4', 'tr5', 'tr6'] }
+    { id: 'travel', label: '여행단어', emoji: '✈️', packs: ['tr1', 'tr2', 'tr3', 'tr4', 'tr5', 'tr6'] },
+    { id: 'speech', label: '스피치 콘테스트', emoji: '🎤', packs: ['sp-anj'] }
   ];
 
   function categoryById(id) {
@@ -6199,6 +6506,7 @@
      ========================================================================= */
   function go(name) {
     if (name !== 'draw') leaveDraw();
+    if (name !== 'speech') spStop();
     if (['learn', 'test', 'srs', 'story', 'draw', 'hangman'].indexOf(name) !== -1 && !activeWords().length) {
       const cat = currentCategory();
       const bucket = catBucket(cat);
@@ -6220,6 +6528,7 @@
     if (name === 'story') startStory();
     if (name === 'draw') startDraw();
     if (name === 'hangman') startHang();
+    if (name === 'speech') renderSpeech();
   }
 
   function refreshChrome() {
@@ -6235,7 +6544,7 @@
     const cur = currentCategory();
     CATEGORIES.forEach(c => {
       const on = c.id === cur.id;
-      const b = el('button', 'cat-pill' + (on ? ' on' : '') + (c.packs.length ? '' : ' empty'));
+      const b = el('button', 'cat-pill' + (on ? ' on' : '') + (c.packs.length ? '' : ' empty') + (c.id === 'speech' ? ' wide' : ''));
       b.type = 'button';
       b.dataset.cat = c.id;
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -6410,6 +6719,17 @@
       card.classList.toggle('off', empty);
       card.setAttribute('aria-disabled', empty ? 'true' : 'false');
     });
+    /* the speech card belongs to the speech packs only */
+    const spBtn = $('#btnSpeechGo');
+    if (spBtn) {
+      const sp = (!loading && cur) ? cur.speech : null;
+      spBtn.hidden = !sp;
+      if (sp) {
+        let n = 0;
+        sp.paras.forEach(p => { n += p.sentences.length; });
+        $('#speechCardDesc').textContent = sp.title + ' · ' + sp.paras.length + '문단 ' + n + '문장';
+      }
+    }
     renderPlayModes();
     markEnglish($('#scr-home'));
   }
@@ -8887,6 +9207,326 @@
     if (t) t.textContent = n ? ('오늘 복습 ' + n + '개 준비됐어요') : '틀린 단어 다시 만나기';
   }
 
+  /* =========================================================================
+     🎤 스피치 콘테스트 — 대본 낭독과 문장 연습
+     The whole script reads aloud one sentence at a time with speechSynthesis,
+     highlighting the line it is reading, and the script can be hidden behind
+     blanks or first-word hints so it can be memorised off the page.
+     ========================================================================= */
+  const K_SP_RATE = 'wg_speech_rate_v1';
+  const SP_RATES = [0.75, 0.9, 1.05];
+  const SP = {
+    rate: 0.9, mode: 'full', lines: [], ko: {},
+    cur: -1, end: 0, playing: false, paused: false, utter: 0, wd: null
+  };
+
+  function speechPack() {
+    const p = currentPack();
+    return (p && p.speech && p.speech.paras && p.speech.paras.length) ? p : null;
+  }
+
+  function spLine(p, i) {
+    const pack = speechPack();
+    if (!pack) return null;
+    const para = pack.speech.paras[p];
+    if (!para || !para.sentences[i]) return null;
+    return { p: p, i: i, text: para.sentences[i][0], ko: para.sentences[i][1] };
+  }
+
+  function spFirstWord(text) {
+    const m = /^[A-Za-z][A-Za-z'’-]*/.exec(String(text));
+    return m ? m[0] : String(text);
+  }
+
+  /* one sentence, shown whole, with its key words blanked, or by its first word */
+  function spSentenceHTML(text) {
+    const s = String(text);
+    if (SP.mode === 'first') return escapeHTML(spFirstWord(s)) + ' <span class="sp-ell">…</span>';
+    if (SP.mode !== 'blank') return escapeHTML(s);
+    const pack = speechPack();
+    const stems = (pack && pack.speech.keyStems) || [];
+    const re = /[A-Za-z][A-Za-z'’-]*/g;
+    let out = '', at = 0, m;
+    while ((m = re.exec(s))) {
+      out += escapeHTML(s.slice(at, m.index));
+      const w = m[0], low = w.toLowerCase();
+      let hit = false;
+      for (let k = 0; k < stems.length; k++) if (low.indexOf(stems[k]) === 0) { hit = true; break; }
+      out += hit ? ('<span class="blank" data-w="' + escapeHTML(w) + '">&nbsp;</span>') : escapeHTML(w);
+      at = m.index + w.length;
+    }
+    return out + escapeHTML(s.slice(at));
+  }
+
+  function spTipText() {
+    if (SP.mode === 'blank') return '빈칸을 누르면 단어가 나타나요. 먼저 소리 내어 말해 보고 확인해 보세요.';
+    if (SP.mode === 'first') return '첫 단어만 보고 이어서 말해 보세요. 문장을 누르면 전체 대본이 보여요.';
+    return '문장 옆 🔊을 눌러 한 줄씩 듣고, 문단의 🇰🇷 뜻을 눌러 우리말을 확인해요.';
+  }
+
+  function renderSpeech() {
+    const body = $('#speechBody');
+    if (!body) return;
+    const pack = speechPack();
+    if (!pack) { toast('스피치 대본이 아직 없어요'); go('home'); return; }
+    const sp = pack.speech;
+    $('#speechSub').textContent = sp.title + ' · ' + sp.speaker;
+    $('#btnSpeechWords').textContent = '🃏 스피치 단어 카드로 익히기 (' + pack.words.length + '개)';
+    $('#speechTip').textContent = spTipText();
+    SP.lines = [];
+    sp.paras.forEach((para, p) => {
+      para.sentences.forEach((s, i) => { SP.lines.push({ p: p, i: i, text: s[0], ko: s[1] }); });
+    });
+    let html = '';
+    sp.paras.forEach((para, p) => {
+      const open = !!SP.ko[p];
+      html += '<article class="sp-card" data-p="' + p + '">'
+        + '<div class="sp-head"><span class="sp-scene">장면 ' + (p + 1) + ' · ' + escapeHTML(para.name) + '</span>'
+        + '<span class="tools">'
+        + '<button type="button" class="chip-btn" data-para="' + p + '">🔊 문단</button>'
+        + '<button type="button" class="chip-btn' + (open ? ' on' : '') + '" data-pko="' + p + '">🇰🇷 뜻</button>'
+        + '</span></div>';
+      para.sentences.forEach((s, i) => {
+        html += '<div class="sp-line" data-p="' + p + '" data-i="' + i + '">'
+          + '<button type="button" class="say" data-say="' + p + '-' + i + '" aria-label="이 문장 듣기">🔊</button>'
+          + '<span class="en notranslate" translate="no">' + spSentenceHTML(s[0]) + '</span>'
+          + '</div>';
+      });
+      html += '<div class="sp-ko" data-ko="' + p + '" translate="no"' + (open ? '' : ' hidden') + '>'
+        + para.sentences.map(s => '<span>' + escapeHTML(s[1]) + '</span>').join('')
+        + '</div></article>';
+    });
+    body.innerHTML = html;
+    markEnglish($('#scr-speech'));
+    syncSpeechUI();
+  }
+
+  function spVisible(node) {
+    const r = node.getBoundingClientRect();
+    return r.top > 54 && r.bottom < (window.innerHeight - 6);
+  }
+
+  function spHighlight(p, i) {
+    $$('#speechBody .sp-line').forEach(n => {
+      const on = Number(n.dataset.p) === p && Number(n.dataset.i) === i;
+      n.classList.toggle('on', on);
+      if (on && !spVisible(n)) {
+        try { n.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { n.scrollIntoView(); }
+      }
+    });
+  }
+
+  /* one utterance, cancelled cleanly before it starts; done() fires only while
+     this line is still the one the app wants to hear */
+  function spSpeak(text, done) {
+    if (!('speechSynthesis' in window)) { if (done) done(false); return; }
+    const mine = ++SP.utter;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'en-US';
+    u.rate = SP.rate;
+    u.pitch = 1.03;
+    const v = pickVoice();
+    if (v) u.voice = v;
+    u.onend = function () { if (mine === SP.utter && done) done(true); };
+    u.onerror = function () { if (mine === SP.utter && done) done(false); };
+    setTimeout(function () {
+      if (mine !== SP.utter) return;
+      try { window.speechSynthesis.speak(u); } catch (e) {}
+    }, 55);
+  }
+
+  function spPlayAt(k) {
+    if (!SP.playing) return;
+    if (k >= SP.end || k >= SP.lines.length) { spFinish(); return; }
+    SP.cur = k;
+    const l = SP.lines[k];
+    spHighlight(l.p, l.i);
+    syncSpeechUI();
+    spSpeak(l.text, function () { if (SP.playing && SP.cur === k) spPlayAt(k + 1); });
+    /* a stalled voice must not end the recital: move on after a generous guess */
+    if (SP.wd) clearTimeout(SP.wd);
+    SP.wd = setTimeout(function () { if (SP.playing && SP.cur === k) spPlayAt(k + 1); }, 1500 + l.text.length * 100);
+  }
+
+  function spStart(from, end) {
+    if (!SP.lines.length) return;
+    SP.playing = true;
+    SP.paused = false;
+    SP.cur = -1;
+    SP.end = clamp(end || SP.lines.length, 1, SP.lines.length);
+    spPlayAt(clamp(from || 0, 0, SP.end - 1));
+    syncSpeechUI();
+  }
+
+  function spFinish() {
+    if (SP.wd) { clearTimeout(SP.wd); SP.wd = null; }
+    SP.playing = false;
+    SP.paused = false;
+    SP.cur = -1;
+    spHighlight(-1, -1);
+    syncSpeechUI();
+    const now = $('#speechNow');
+    if (now) now.textContent = '대본을 끝까지 읽었어요';
+  }
+
+  function spStop() {
+    if (SP.wd) { clearTimeout(SP.wd); SP.wd = null; }
+    SP.playing = false;
+    SP.paused = false;
+    SP.cur = -1;
+    SP.utter++;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    spHighlight(-1, -1);
+    syncSpeechUI();
+  }
+
+  function spPause() {
+    if (SP.paused) { spResume(); return; }
+    if (!SP.playing) return;
+    if (SP.wd) { clearTimeout(SP.wd); SP.wd = null; }
+    SP.playing = false;
+    SP.paused = true;
+    SP.utter++;
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    syncSpeechUI();
+  }
+
+  function spResume() {
+    if (!SP.paused) return;
+    const from = Math.max(0, SP.cur);
+    SP.paused = false;
+    spStart(from, SP.end);
+  }
+
+  function spSayOne(p, i) {
+    const l = spLine(p, i);
+    if (!l) return;
+    spStop();
+    spHighlight(p, i);
+    spSpeak(l.text, function () { spHighlight(-1, -1); });
+  }
+
+  function spPlayPara(p) {
+    const pack = speechPack();
+    if (!pack) return;
+    const para = pack.speech.paras[p];
+    if (!para) return;
+    const from = SP.lines.findIndex(l => l.p === p);
+    if (from < 0) return;
+    spStart(from, from + para.sentences.length);
+  }
+
+  function spToggleKo(p) {
+    SP.ko[p] = !SP.ko[p];
+    const box = $('.sp-ko[data-ko="' + p + '"]', $('#speechBody'));
+    if (box) box.hidden = !SP.ko[p];
+    const btn = $('[data-pko="' + p + '"]', $('#speechBody'));
+    if (btn) btn.classList.toggle('on', !!SP.ko[p]);
+  }
+
+  function spPeek(line) {
+    if (SP.mode !== 'first') return;
+    const p = Number(line.dataset.p), i = Number(line.dataset.i);
+    const l = spLine(p, i);
+    const en = $('.en', line);
+    if (!l || !en) return;
+    const peek = !line.classList.contains('peek');
+    line.classList.toggle('peek', peek);
+    en.innerHTML = peek ? escapeHTML(l.text) : spSentenceHTML(l.text);
+  }
+
+  function spSetMode(mode) {
+    if (!mode || mode === SP.mode) return;
+    SP.mode = mode;
+    spStop();
+    sfx.pick();
+    renderSpeech();
+  }
+
+  function spSetRate(r) {
+    const v = Number(r);
+    if (SP_RATES.indexOf(v) === -1) return;
+    SP.rate = v;
+    store.set(K_SP_RATE, v);
+    syncSpeechUI();
+    /* the line being read starts again at the new speed */
+    if (SP.playing && SP.cur >= 0) spPlayAt(SP.cur);
+  }
+
+  function syncSpeechUI() {
+    const play = $('#btnSpeechPlay');
+    if (!play) return;
+    const pause = $('#btnSpeechPause');
+    const stop = $('#btnSpeechStop');
+    play.textContent = SP.paused ? '▶ 처음부터' : '▶ 전체 듣기';
+    if (pause) {
+      pause.textContent = SP.paused ? '▶ 이어서' : '⏸ 일시정지';
+      pause.disabled = !(SP.playing || SP.paused);
+      pause.classList.toggle('on', SP.paused);
+    }
+    if (stop) stop.disabled = !(SP.playing || SP.paused);
+    const now = $('#speechNow');
+    if (now) {
+      if (SP.playing && SP.cur >= 0 && SP.lines[SP.cur]) {
+        const l = SP.lines[SP.cur];
+        now.textContent = '읽는 중 · 장면 ' + (l.p + 1) + ' · ' + (l.i + 1) + '번째 문장';
+      } else if (SP.paused) {
+        now.textContent = '멈춘 곳에서 이어서 들어요';
+      } else {
+        now.textContent = '';
+      }
+    }
+    $$('#speechRates .rate-pill').forEach(b => b.classList.toggle('on', Number(b.dataset.rate) === SP.rate));
+    $$('#speechModes button').forEach(b => b.classList.toggle('on', b.dataset.smode === SP.mode));
+  }
+
+  function initSpeech() {
+    if (!$('#btnSpeechPlay')) return;
+    const saved = Number(store.get(K_SP_RATE, 0.9));
+    SP.rate = SP_RATES.indexOf(saved) !== -1 ? saved : 0.9;
+    $('#btnSpeechPlay').addEventListener('click', function () {
+      if (!SP.lines.length) renderSpeech();
+      spStart(0, SP.lines.length);
+    });
+    $('#btnSpeechPause').addEventListener('click', spPause);
+    $('#btnSpeechStop').addEventListener('click', spStop);
+    $('#speechRates').addEventListener('click', function (ev) {
+      const b = ev.target.closest('.rate-pill');
+      if (b && b.dataset.rate) spSetRate(b.dataset.rate);
+    });
+    $('#speechModes').addEventListener('click', function (ev) {
+      const b = ev.target.closest('button[data-smode]');
+      if (b) spSetMode(b.dataset.smode);
+    });
+    $('#speechBody').addEventListener('click', function (ev) {
+      const say = ev.target.closest('[data-say]');
+      if (say) {
+        const parts = String(say.dataset.say).split('-');
+        spSayOne(Number(parts[0]), Number(parts[1]));
+        return;
+      }
+      const para = ev.target.closest('[data-para]');
+      if (para) { spPlayPara(Number(para.dataset.para)); return; }
+      const ko = ev.target.closest('[data-pko]');
+      if (ko) { spToggleKo(Number(ko.dataset.pko)); return; }
+      const blank = ev.target.closest('.blank');
+      if (blank) {
+        const on = !blank.classList.contains('on');
+        blank.classList.toggle('on', on);
+        blank.textContent = on ? (blank.dataset.w || '') : '\u00a0';
+        if (on) sfx.pick();
+        return;
+      }
+      if (SP.mode === 'first') {
+        const line = ev.target.closest('.sp-line');
+        if (line) spPeek(line);
+      }
+    });
+    $('#btnSpeechWords').addEventListener('click', function () { go('learn'); });
+    syncSpeechUI();
+  }
+
   /* ---------- wiring ---------- */
   function initGames() {
     $('#btnSrsCheck').addEventListener('click', srsCheck);
@@ -9027,6 +9667,7 @@
     buildEmojiPicker();
     wire();
     initGames();
+    initSpeech();
     renderHome();
     refreshChrome();
     loadElemPacks();
