@@ -10189,21 +10189,28 @@
     boot();
   }
   /* preview grid (temporary) */
-  window.addEventListener('load', function () {
-    var grid = document.createElement('div');
-    grid.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px;font:13px sans-serif';
-    var head = document.createElement('div');
-    head.textContent = 'XMAS scene preview';
-    head.style.cssText = 'grid-column:1/-1;font-weight:700';
-    grid.appendChild(head);
-    Object.keys(XMAS).forEach(function (k) {
-      var box = document.createElement('div');
-      box.style.cssText = 'border:1px solid #bbb;border-radius:6px;padding:4px';
-      box.innerHTML = '<div style="padding:2px 4px;font-weight:600">' + k + '</div>' + XMAS[k];
-      grid.appendChild(box);
-    });
-    document.body.appendChild(grid);
-  });
+  function wgPreviewGrid() {
+    try {
+      var grid = document.createElement('div');
+      grid.id = 'pvgrid';
+      grid.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#fff;overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px;font:13px sans-serif';
+      var head = document.createElement('div');
+      head.textContent = 'XMAS scene preview';
+      head.style.cssText = 'grid-column:1/-1;font-weight:700';
+      grid.appendChild(head);
+      Object.keys(XMAS).forEach(function (k) {
+        var box = document.createElement('div');
+        box.style.cssText = 'border:1px solid #bbb;border-radius:6px;padding:4px';
+        box.innerHTML = '<div style="padding:2px 4px;font-weight:600">' + k + '</div>' + XMAS[k];
+        grid.appendChild(box);
+      });
+      document.body.appendChild(grid);
+      document.title = 'preview ok ' + Object.keys(XMAS).length;
+    } catch (e) {
+      document.title = 'preview error: ' + e;
+    }
+  }
+  setTimeout(wgPreviewGrid, 900);
 })();
 </script>
 </body>
