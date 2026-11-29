@@ -5648,12 +5648,12 @@
     '<rect x="0" y="-45" width="320" height="317" fill="#cbd6ee"/>'
     + [[40, 20], [110, 44], [180, 10], [262, 26], [296, 74], [24, 72]].map((p, i) =>
       '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 2 ? 1.8 : 2.4) + '" fill="#ffffff" opacity="' + (i % 3 ? '.55' : '.9') + '"/>').join('')
-    + xmComet(248, 74, 20, 78, .85)
+    + xmComet(230, 80, 20, 84, .9)
     + '<rect x="0" y="202" width="320" height="70" fill="#f2f7fd"/>'
     + '<path d="M0 202 Q64 190 128 204 Q196 220 256 200 Q290 190 320 204 V272 H0 Z" fill="#ffffff"/>'
-    + G.telescope(238, 216, .95)
-    + G.pose(138, 216, 1.0, 'hold', '#8fc9ff', { mouth: 'open' })
-    + G.sparkle(176, 96, .7)
+    + G.telescope(264, 214, .78)
+    + G.pose(140, 216, 1.0, 'hold', '#8fc9ff', { mouth: 'open' })
+    + G.sparkle(96, 120, .7) + G.sparkle(188, 132, .6)
     , '망원경 옆에서 밤하늘의 혜성을 올려다봐요');
 
   /* 10. decoration */
