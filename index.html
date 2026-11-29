@@ -5250,6 +5250,495 @@
   );
 
   /* =========================================================================
+     🎄 December pack — Jupiter Class, December theme quiz (시험 11월 30일)
+     단어장 사진 속 10단어. Test Stage 에서 축제 낱말끼리 헷갈리지 않도록
+     festive / celebration / decoration / garland / carol 은 서로 다른 장면으로
+     그렸습니다. 학년 팩과 같은 세로 캔버스(320×315).
+     ========================================================================= */
+  const xmasSvg = (inner) => artSvg(inner);
+
+  /* ---------- 배경: 따뜻한 방 ---------- */
+  const xmRoom = (o) => {
+    const opt = o || {};
+    let out = '<rect x="0" y="-45" width="320" height="217" fill="' + (opt.wall || '#fdf2e6') + '"/>';
+    out += '<rect x="0" y="172" width="320" height="100" fill="' + (opt.floor || '#ecd9c0') + '"/>';
+    out += '<rect x="0" y="166" width="320" height="7" fill="#e2cbaf"/>';
+    out += '<path d="M0 208 H320 M0 242 H320" stroke="#dcc3a6" stroke-width="3" opacity=".45"/>';
+    if (opt.window) {
+      const w = opt.window;
+      out += '<rect x="' + w[0] + '" y="' + w[1] + '" width="' + w[2] + '" height="' + w[3] + '" rx="7" fill="#dfeafb"/>';
+      out += G.snowflake(w[0] + w[2] * .28, w[1] + w[3] * .34, .5) + G.snowflake(w[0] + w[2] * .72, w[1] + w[3] * .6, .45);
+      out += '<path d="M' + (w[0] + w[2] / 2) + ' ' + w[1] + ' V' + (w[1] + w[3]) + ' M' + w[0] + ' ' + (w[1] + w[3] / 2) + ' H' + (w[0] + w[2]) + '" stroke="#f8fffb" stroke-width="5"/>';
+      out += '<rect x="' + w[0] + '" y="' + w[1] + '" width="' + w[2] + '" height="' + w[3] + '" rx="7" fill="none" stroke="#e2cbaf" stroke-width="6"/>';
+    }
+    return out;
+  };
+
+  /* ---------- 배경: 눈 내린 바깥 ---------- */
+  const xmSnow = (o) => {
+    const opt = o || {};
+    const hz = opt.horizon == null ? 152 : opt.horizon;
+    let out = '<rect x="0" y="-45" width="320" height="' + (hz + 45) + '" fill="' + (opt.sky || '#e6f0fb') + '"/>';
+    if (opt.stars) {
+      [[32, 16], [78, 40], [124, 8], [206, 18], [268, 32], [292, 66], [22, 58], [160, 2]].forEach((p, i) => {
+        out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 2 ? 1.9 : 2.6) + '" fill="#ffffff" opacity="' + (i % 3 ? '.55' : '.9') + '"/>';
+      });
+    }
+    if (opt.moon) out += G.moon(opt.moon[0], opt.moon[1], opt.moon[2] == null ? 1 : opt.moon[2]);
+    (opt.pines || []).forEach(p => { out += G.pine(p[0], p[1], p[2], p[3] || '#8fc4a8'); });
+    out += '<rect x="0" y="' + hz + '" width="320" height="' + (272 - hz) + '" fill="#f9fdff"/>';
+    out += '<path d="M0 ' + hz + ' Q54 ' + (hz - 10) + ' 112 ' + (hz + 5) + ' Q176 ' + (hz + 22) + ' 240 ' + (hz - 2) + ' Q286 ' + (hz - 12) + ' 320 ' + (hz + 6) + ' V' + (hz + 34) + ' H0 Z" fill="#ffffff"/>';
+    out += '<ellipse cx="56" cy="' + (hz + 66) + '" rx="86" ry="26" fill="#e8f3fb" opacity=".75"/>';
+    out += '<ellipse cx="264" cy="' + (hz + 82) + '" rx="92" ry="30" fill="#e8f3fb" opacity=".65"/>';
+    return out;
+  };
+
+  const xmFlakes = (list) => (list || []).map(p => G.snowflake(p[0], p[1], p[2] == null ? .7 : p[2])).join('');
+
+  /* ---------- 작은 조각들 ---------- */
+  const xmStar = (x, y, s, c) => '<path transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')" d="M0 -13 L3.8 -4 L13 -4 L5.6 1.6 L8.2 10.6 L0 5.2 L-8.2 10.6 L-5.6 1.6 L-13 -4 L-3.8 -4 Z" fill="' + (c || '#ffd166') + '"/>';
+
+  const xmIcicle = (x, y, len, w) => '<path d="M' + (x - w).toFixed(1) + ' ' + y + ' L' + (x + w).toFixed(1) + ' ' + y + ' L' + x.toFixed(1) + ' ' + (y + len).toFixed(1) + ' Z" fill="#cfeafb" stroke="#abd9f3" stroke-width="1.3"/>'
+    + '<path d="M' + (x - w * .35).toFixed(1) + ' ' + (y + 3) + ' L' + x.toFixed(1) + ' ' + (y + len - 6).toFixed(1) + '" stroke="#ffffff" stroke-width="1.7" opacity=".9" stroke-linecap="round"/>';
+
+  const xmBell = (x, y, s, c) => '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">'
+    + '<rect x="-3.4" y="-27" width="6.8" height="8" rx="3" fill="#d9a52c"/>'
+    + '<path d="M-14 4 Q-13 -20 0 -20 Q13 -20 14 4 Z" fill="' + (c || '#ffd166') + '"/>'
+    + '<rect x="-16" y="2" width="32" height="6.5" rx="3.2" fill="#f0b840"/>'
+    + '<circle cx="0" cy="14" r="4.8" fill="#d9a52c"/>'
+    + '<path d="M-8 -3 Q-6 -14 0 -16" stroke="#fff6cf" stroke-width="2.6" fill="none" opacity=".95" stroke-linecap="round"/>'
+    + '</g>';
+
+  const xmOrnament = (x, y, s, c) => '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">'
+    + '<path d="M0 -17 V-25" stroke="#c9d6e2" stroke-width="2"/>'
+    + '<rect x="-4" y="-20" width="8" height="6" rx="2" fill="#f0b840"/>'
+    + '<circle cx="0" cy="0" r="12.5" fill="' + (c || '#e8563f') + '"/>'
+    + '<ellipse cx="-4" cy="-4" rx="4" ry="2.8" fill="#ffffff" opacity=".45"/>'
+    + '</g>';
+
+  const xmCandle = (x, y, h, lit, c) => {
+    const hh = h || 24;
+    let out = '<g transform="translate(' + x + ' ' + y + ')">';
+    out += '<rect x="-8" y="-3" width="16" height="4" rx="2" fill="#d9a52c"/>';
+    out += '<rect x="-3.6" y="' + (-hh) + '" width="7.2" height="' + (hh - 2) + '" rx="3" fill="' + (c || '#fffaf0') + '"/>';
+    out += '<path d="M0 ' + (-hh) + ' v-4" stroke="#8a7a5a" stroke-width="1.8"/>';
+    if (lit) {
+      out += '<circle cx="0" cy="' + (-hh - 12) + '" r="9" fill="#ffe27a" opacity=".35"/>';
+      out += '<path d="M0 ' + (-hh - 18) + ' q5 6 3 9 q-1 3 -3 3 q-2 0 -3 -3 q-2 -3 3 -9 Z" fill="#ffb703"/>';
+    }
+    out += '</g>';
+    return out;
+  };
+
+  /* 대림절 화환 — 초 네 개, 켜진 초는 불꽃이 붙는다 */
+  const xmWreath = (x, y, s, lit) => {
+    let out = '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">';
+    out += '<ellipse cx="0" cy="4" rx="42" ry="26" fill="none" stroke="#357a52" stroke-width="14"/>';
+    for (let i = 0; i < 14; i++) {
+      const a = (Math.PI * 2 * i) / 14;
+      const lx = (Math.cos(a) * 42).toFixed(1);
+      const ly = (4 + Math.sin(a) * 26).toFixed(1);
+      out += '<ellipse cx="' + lx + '" cy="' + ly + '" rx="9.5" ry="5.6" fill="' + (i % 2 ? '#4f9c6a' : '#5fae78') + '" transform="rotate(' + ((a * 180) / Math.PI).toFixed(0) + ' ' + lx + ' ' + ly + ')"/>';
+    }
+    [[-30, 22], [-6, 30], [16, 28], [34, 18]].forEach((p, i) => {
+      out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.6" fill="#e8563f"/>';
+    });
+    out += '<path d="M-12 30 q-10 4 -14 12 q10 2 14 -4 q4 8 14 6 q-4 -10 -14 -14 Z" fill="#d94b3a"/>';
+    [-27, -9.5, 9.5, 27].forEach((cx, i) => {
+      const cy = 4 - 26 * Math.sqrt(Math.max(0.04, 1 - (cx / 42) * (cx / 42)));
+      out += xmCandle(cx, cy, i < 2 ? 26 : 22, !!(lit && lit[i]), '#fffdf6');
+    });
+    out += '</g>';
+    return out;
+  };
+
+  /* 장식 줄 — 두 점 사이를 곡선으로 잇고 잎과 열매, 공을 매단다 */
+  const xmGarlandXY = (x1, y1, x2, y2, bx, by, n) => {
+    const cx = (x1 + x2) / 2 + bx;
+    const cy = (y1 + y2) / 2 + by;
+    const steps = n || 14;
+    let out = '<path d="M' + x1 + ' ' + y1 + ' Q' + cx + ' ' + cy + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="#357a52" stroke-width="7" stroke-linecap="round"/>';
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const mt = 1 - t;
+      const px = mt * mt * x1 + 2 * mt * t * cx + t * t * x2;
+      const py = mt * mt * y1 + 2 * mt * t * cy + t * t * y2;
+      out += '<ellipse cx="' + px.toFixed(1) + '" cy="' + (py - 6).toFixed(1) + '" rx="7.5" ry="4.8" fill="' + (i % 2 ? '#4f9c6a' : '#5fae78') + '" transform="rotate(' + (i % 2 ? 22 : -22) + ' ' + px.toFixed(1) + ' ' + (py - 6).toFixed(1) + ')"/>';
+      out += '<ellipse cx="' + px.toFixed(1) + '" cy="' + (py + 7).toFixed(1) + '" rx="6.8" ry="4.4" fill="' + (i % 3 ? '#5fae78' : '#3f8a5e') + '" transform="rotate(' + (i % 2 ? -26 : 26) + ' ' + px.toFixed(1) + ' ' + (py + 7).toFixed(1) + ')"/>';
+      if (i % 3 === 1) out += '<circle cx="' + px.toFixed(1) + '" cy="' + (py + 12).toFixed(1) + '" r="3.4" fill="#e8563f"/>';
+      if (i % 4 === 2) out += xmOrnament(px, py + 22, .6, i % 8 === 2 ? '#ffd166' : '#e8563f');
+    }
+    return out;
+  };
+  const xmGarland = (x1, y1, x2, y2, sag, n) => xmGarlandXY(x1, y1, x2, y2, 0, (sag || 30) * 1.7, n);
+
+  /* 대림절 달력 — 창을 몇 개는 열어 둔 격자 */
+  const xmAdventGrid = (x, y) => {
+    const open = [2, 6, 9, 13, 17];
+    let out = '';
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 5; c++) {
+        const i = r * 5 + c;
+        const cx = x + c * 22;
+        const cy = y + r * 24;
+        const isOpen = open.indexOf(i) !== -1;
+        out += '<rect x="' + cx + '" y="' + cy + '" width="19" height="20" rx="3" fill="' + (isOpen ? '#fff1d8' : '#f7b3a4') + '" stroke="#d94b3a" stroke-width="1.6"/>';
+        if (isOpen) {
+          out += xmStar(cx + 9.5, cy + 10, .34, '#f0b840');
+        } else {
+          out += '<circle cx="' + (cx + 9.5) + '" cy="' + (cy + 10) + '" r="2.2" fill="#ffffff" opacity=".85"/>';
+        }
+      }
+    }
+    return out;
+  };
+
+  const xmFireplace = (x, y, s, stocking) => {
+    let out = '<g transform="translate(' + x + ' ' + y + ') scale(' + (s || 1) + ')">';
+    out += '<rect x="-64" y="-96" width="128" height="96" rx="5" fill="#d9b78c"/>';
+    out += '<path d="M-64 -62 h128 M-64 -30 h128" stroke="#c9a67b" stroke-width="3" opacity=".8"/>';
+    out += '<rect x="-42" y="-70" width="84" height="70" rx="4" fill="#4b3b31"/>';
+    out += '<rect x="-42" y="-70" width="84" height="9" rx="4" fill="#5d4a3e"/>';
+    out += '<rect x="-30" y="-16" width="58" height="9" rx="4.5" fill="#a9785a" transform="rotate(-5 0 -12)"/>';
+    out += '<rect x="-26" y="-7" width="52" height="9" rx="4.5" fill="#8f6146" transform="rotate(4 0 -3)"/>';
+    out += '<g transform="translate(0 -16) scale(.72)">' + ekNature('fire') + '</g>';
+    out += '<rect x="-42" y="-2" width="84" height="5" fill="#6b5548"/>';
+    out += '<rect x="-70" y="-106" width="140" height="12" rx="5" fill="#c9a67b"/>';
+    if (stocking) {
+      out += '<path d="M26 -106 h18 v20 q0 13 -10 13 q-8 0 -8 -11 Z" fill="#e8563f"/>';
+      out += '<rect x="26" y="-106" width="18" height="7" rx="2" fill="#ffffff"/>';
+    }
+    out += xmCandle(-52, -106, 18, true, '#fffdf6') + xmCandle(54, -106, 18, true, '#fffdf6');
+    out += '</g>';
+    return out;
+  };
+
+  const xmConfetti = (list) => (list || []).map((p, i) => '<rect x="' + p[0] + '" y="' + p[1] + '" width="7" height="5" rx="1.6" fill="' + ['#e8563f', '#ffd166', '#8fd4a0', '#8fc9ff', '#f2a0b8'][i % 5] + '" transform="rotate(' + ((i * 37) % 70 - 35) + ' ' + p[0] + ' ' + p[1] + ')"/>').join('');
+
+  const xmGlow = (x, y, r, c, o) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + (c || '#ffe9b0') + '" opacity="' + (o == null ? .35 : o) + '"/>';
+
+  /* =========================================================================
+     장면 20장
+     ========================================================================= */
+  const XMAS = {};
+
+  /* 1. Advent */
+  XMAS.adventCalendar = xmasSvg(
+    xmRoom({ wall: '#fdf1e3' })
+    + '<path d="M160 30 V13" stroke="#c98f6a" stroke-width="4" stroke-linecap="round"/>'
+    + '<rect x="98" y="28" width="124" height="116" rx="9" fill="#e8563f"/>'
+    + '<rect x="104" y="34" width="112" height="104" rx="6" fill="#fff8ef"/>'
+    + '<path d="M160 34 v104" stroke="#f7d8c4" stroke-width="0"/>'
+    + xmAdventGrid(110, 41)
+    + G.pose(56, 178, .95, 'point', '#8fc9ff', { mouth: 'open' })
+    + G.sparkle(92, 152, .7) + G.sparkle(228, 158, .6)
+    , '크리스마스를 기다리며 달력의 창을 하나씩 열어요');
+
+  XMAS.adventWreath = xmasSvg(
+    xmRoom({ wall: '#fbf3e8', floor: '#e8d4b8' })
+    + G.table(160, 148, 1.35)
+    + xmWreath(160, 112, 1.12, [true, true, false, false])
+    + G.sparkle(104, 66, .7) + G.sparkle(214, 54, .6)
+    , '대림절에는 화환의 초에 불을 하나씩 켜며 기다려요');
+
+  /* 2. carol */
+  XMAS.carolSing = xmasSvg(
+    xmRoom({ wall: '#fdf3e7', window: [226, 22, 74, 58] })
+    + G.pose(84, 178, 1.0, 'hold', '#f26d6d', { mouth: 'open' })
+    + G.pose(160, 178, 1.0, 'hold', '#ffd166', { mouth: 'open' })
+    + G.pose(238, 178, 1.0, 'hold', '#8fce9c', { mouth: 'open' })
+    + G.openbook(160, 134, 1.05)
+    + G.note(56, 54, 1.05, '#e8563f') + G.note(120, 30, .8, '#5f9ed8') + G.note(206, 40, .95, '#e8563f')
+    , '여럿이 모여 캐럴을 함께 부르며 노래해요');
+
+  XMAS.carolDoor = xmasSvg(
+    xmSnow({ sky: '#dfe8f8', stars: true, moon: [276, 20, .85], horizon: 168, pines: [[28, 164, .85, '#7fb8a0'], [296, 160, .75, '#7fb8a0']] })
+    + G.house(206, 186, 1.2)
+    + '<rect x="152" y="150" width="9" height="36" fill="#a9785a"/>'
+    + '<circle cx="192" cy="176" r="3" fill="#f2cf8a"/>'
+    + G.pose(96, 190, .92, 'hold', '#f26d6d', { mouth: 'open' })
+    + G.pose(140, 190, .78, 'hold', '#8fd4a0', { mouth: 'open' })
+    + G.openbook(118, 148, .8)
+    + G.note(62, 60, .95, '#e8563f') + G.note(112, 40, .75, '#5f9ed8') + G.note(160, 54, .8, '#ffb703')
+    + xmFlakes([[40, 20, .55], [250, 60, .5], [180, 24, .45], [300, 96, .45], [70, 100, .5]])
+    , '문 앞에서 이웃에게 캐럴을 들려줘요');
+
+  /* 3. chimney */
+  XMAS.chimneyHouse = xmasSvg(
+    xmSnow({ sky: '#e4eefb', horizon: 176, pines: [[34, 172, 1, '#8fc4a8'], [288, 168, .9, '#8fc4a8']] })
+    + '<rect x="176" y="96" width="24" height="70" rx="3" fill="#c98f6a"/>'
+    + '<path d="M176 116 h24 M176 136 h24" stroke="#b57a58" stroke-width="2.6" opacity=".85"/>'
+    + '<rect x="171" y="88" width="34" height="10" rx="4" fill="#a86f4f"/>'
+    + G.house(150, 186, 1.35)
+    + '<path d="M150 121 L207 170" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>'
+    + '<path d="M150 121 L93 170" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>'
+    + sciSmoke(190, 74, 1.0, '#cbd5e0', .9) + sciSmoke(200, 46, .82, '#d8e0e8', .82) + sciSmoke(212, 22, .62, '#e4eaf0', .72)
+    + xmFlakes([[52, 44, .6], [268, 66, .5], [112, 24, .45], [30, 108, .5]])
+    , '집 지붕 위 굴뚝에서 연기가 뻐끔뻐끔 올라와요');
+
+  XMAS.chimneyFire = xmasSvg(
+    xmRoom({ wall: '#f8ebda', floor: '#e5cdb2' })
+    + '<rect x="88" y="-45" width="144" height="217" fill="#efdcc6"/>'
+    + '<rect x="88" y="-45" width="9" height="217" fill="#e4cfb4" opacity=".8"/>'
+    + '<rect x="223" y="-45" width="9" height="217" fill="#e4cfb4" opacity=".8"/>'
+    + xmFireplace(160, 172, 1.12, true)
+    + xmGarland(106, 62, 214, 62, 14)
+    + xmGlow(160, 150, 54, '#ffdc9a', .3)
+    , '벽난로에 불을 피우고 양말을 걸어 두었어요');
+
+  /* 4. icicle */
+  XMAS.icicleEave = xmasSvg(
+    xmSnow({ sky: '#e9f3fd', horizon: 182 })
+    + '<rect x="0" y="70" width="320" height="112" fill="#f6e8d6"/>'
+    + '<rect x="0" y="70" width="320" height="6" fill="#e6d3bb"/>'
+    + '<rect x="44" y="96" width="70" height="56" rx="4" fill="#cfe6f8" stroke="#e0d0b8" stroke-width="5"/>'
+    + '<rect x="206" y="96" width="70" height="56" rx="4" fill="#cfe6f8" stroke="#e0d0b8" stroke-width="5"/>'
+    + '<path d="M-10 -45 L160 68 L330 -45 Z" fill="#a8bdd6"/>'
+    + '<path d="M-10 -45 L160 68 L330 -45" fill="none" stroke="#8ea6c4" stroke-width="4"/>'
+    + '<path d="M-4 66 L160 66 L324 66 L324 82 L-4 82 Z" fill="#ffffff"/>'
+    + xmIcicle(38, 80, 30, 5) + xmIcicle(66, 80, 20, 4) + xmIcicle(96, 80, 40, 6)
+    + xmIcicle(134, 80, 24, 4.5) + xmIcicle(172, 80, 34, 5.5) + xmIcicle(206, 80, 18, 4)
+    + xmIcicle(240, 80, 30, 5) + xmIcicle(272, 80, 22, 4.5)
+    , '처마 끝에 고드름이 길게 매달려 있어요');
+
+  XMAS.icicleBranch = xmasSvg(
+    xmSnow({ sky: '#eaf4fd', horizon: 196, pines: [[288, 192, .8, '#8fc4a8']] })
+    + sunBurst(56, 20, 13, '#ffe27a')
+    + '<path d="M-12 54 Q70 40 140 66 Q186 84 216 74" stroke="#a9785a" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    + '<path d="M84 48 Q96 30 108 24" stroke="#a9785a" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    + '<path d="M150 70 Q164 92 176 98" stroke="#a9785a" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+    + xmIcicle(54, 62, 34, 5) + xmIcicle(88, 68, 46, 6) + xmIcicle(118, 72, 26, 4.5)
+    + xmIcicle(160, 78, 38, 5.5) + xmIcicle(186, 82, 22, 4)
+    + G.sparkle(78, 96, .8) + G.sparkle(150, 104, .65) + G.sparkle(196, 66, .6)
+    , '나뭇가지에 매달린 얼음이 햇빛에 반짝여요');
+
+  /* 5. jingle */
+  XMAS.jingleBells = xmasSvg(
+    xmRoom({ wall: '#fdf3e8', window: [24, 24, 66, 54] })
+    + '<path d="M102 -30 Q160 22 218 -30" stroke="#c98f6a" stroke-width="7" fill="none" stroke-linecap="round"/>'
+    + '<path d="M102 -30 v10 M218 -30 v10" stroke="#c98f6a" stroke-width="6" stroke-linecap="round"/>'
+    + xmBell(126, 84, 1.5) + xmBell(160, 104, 1.75) + xmBell(194, 84, 1.5)
+    + '<path d="M84 118 q-16 12 -2 26" stroke="#ffb703" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    + '<path d="M236 118 q16 12 2 26" stroke="#ffb703" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    + '<path d="M96 140 q-14 14 2 24" stroke="#ffd166" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    + '<path d="M224 140 q14 14 -2 24" stroke="#ffd166" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    , '작은 종들이 딸랑딸랑 맑은 소리를 내요');
+
+  XMAS.jingleShake = xmasSvg(
+    xmRoom({ wall: '#fdf1e4', floor: '#e9d6bd' })
+    + G.pose(150, 180, 1.05, 'hold', '#8fce9c', { mouth: 'open' })
+    + xmBell(126, 128, .95) + xmBell(174, 128, .95)
+    + '<path d="M104 106 q-14 10 -4 24" stroke="#ffb703" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M196 106 q14 10 4 24" stroke="#ffb703" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M112 84 q-12 8 -6 18" stroke="#ffd166" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+    + '<path d="M188 84 q12 8 6 18" stroke="#ffd166" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+    + G.sparkle(72, 78, .8) + G.sparkle(232, 70, .7)
+    , '종을 흔들면 경쾌한 딸랑 소리가 퍼져요');
+
+  /* 6. garland */
+  XMAS.garlandWall = xmasSvg(
+    xmRoom({ wall: '#fbf1e6', window: [26, 28, 68, 56] })
+    + xmGarland(18, 34, 302, 34, 42)
+    + G.table(160, 158, 1.25)
+    + xmCandle(116, 142, 20, true) + xmCandle(204, 142, 20, true)
+    + G.cup(160, 116, .9, '#ffe0b8')
+    , '벽에 꽃과 잎으로 엮은 장식 줄을 걸어 두르면 축제 분위기가 나요');
+
+  XMAS.garlandRail = xmasSvg(
+    xmRoom({ wall: '#fbf2e7', floor: '#e7d2b6' })
+    + '<path d="M16 206 L304 112" stroke="#c99a6b" stroke-width="11" stroke-linecap="round"/>'
+    + '<path d="M16 246 L304 152" stroke="#d8ab7c" stroke-width="8" stroke-linecap="round"/>'
+    + (() => {
+      let posts = '';
+      for (let x = 56; x <= 280; x += 56) {
+        const uy = 206 - (x - 16) * (94 / 288);
+        const ly = 246 - (x - 16) * (94 / 288);
+        posts += '<path d="M' + x + ' ' + uy.toFixed(1) + ' L' + x + ' ' + ly.toFixed(1) + '" stroke="#c99a6b" stroke-width="7" stroke-linecap="round"/>';
+      }
+      return posts;
+    })()
+    + xmGarland(20, 200, 300, 106, 16)
+    , '난간에 초록 장식 줄을 둘러 감았어요');
+
+  /* 7. festive */
+  XMAS.festiveRoom = xmasSvg(
+    xmRoom({ wall: '#fdeedd', floor: '#e7cfb4' })
+    + xmGlow(224, 132, 78, '#ffe9b4', .3)
+    + G.pine(224, 140, 2.1, '#3f8a5e')
+    + xmStar(224, 88, 1.05)
+    + xmOrnament(206, 152, .9) + xmOrnament(242, 150, .9, '#ffd166')
+    + xmOrnament(214, 176, .85, '#8fc9ff') + xmOrnament(236, 178, .85, '#f2a0b8')
+    + xmOrnament(222, 198, .8, '#ffd166')
+    + G.pose(104, 180, 1.05, 'up', '#f2a0b8', { mouth: 'open' })
+    + G.sparkle(150, 66, .9) + G.sparkle(282, 48, .7) + G.sparkle(66, 116, .7)
+    , '방 안이 환하고 들뜬 축제 분위기로 가득해요');
+
+  XMAS.festiveTable = xmasSvg(
+    xmRoom({ wall: '#fbeedd', floor: '#e8d2b8' })
+    + xmGarland(30, 32, 290, 32, 40)
+    + G.table(160, 168, 1.55)
+    + xmCandle(104, 150, 26, true) + xmCandle(216, 150, 26, true)
+    + G.food2(146, 132, .9, 'cake2') + G.food2(178, 134, .8, 'cookie')
+    + G.cup(248, 138, .85, '#ffe0b8')
+    , '촛불을 켠 식탁이 축제 분위기를 만들어 줘요');
+
+  /* 8. celebration */
+  XMAS.celebrationParty = xmasSvg(
+    xmRoom({ wall: '#fdf1e6', floor: '#e8d3b9' })
+    + G.balloon(56, 66, 1, '#ffb3c7') + G.balloon(266, 58, .9, '#8fd4a0')
+    + G.kidJump(116, 186, 1.0, '#f26d6d') + G.kidJump(206, 182, 1.0, '#8fc9ff')
+    + xmConfetti([[30, 100], [76, 34], [130, 60], [176, 24], [220, 66], [258, 118], [286, 40], [44, 150], [150, 118], [196, 140]])
+    + G.sparkle(92, 78, .8) + G.sparkle(240, 92, .7)
+    , '사람들이 모여 웃고 즐겁게 축하해요');
+
+  XMAS.celebrationCake = xmasSvg(
+    xmRoom({ wall: '#fdf0e4', floor: '#e7d1b6' })
+    + G.table(160, 176, 1.3)
+    + G.cake(160, 122, 1.45)
+    + G.pose(72, 184, .95, 'up', '#f2a0b8', { mouth: 'open' })
+    + G.pose(250, 184, .95, 'up', '#8fc9ff', { mouth: 'open' })
+    + xmConfetti([[40, 40], [110, 24], [190, 20], [262, 44], [296, 86], [22, 96]])
+    + G.sparkle(120, 60, .7) + G.sparkle(202, 66, .7)
+    , '케이크를 가운데 두고 다 함께 축하해요');
+
+  /* 9. comet */
+  XMAS.cometSky = xmasSvg(
+    '<rect x="0" y="-45" width="320" height="317" fill="#c8d4ee"/>'
+    + [[36, 14], [92, 40], [140, 6], [212, 12], [290, 40], [64, 92], [246, 128], [30, 130], [300, 96]].map((p, i) =>
+      '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 2 ? 1.8 : 2.5) + '" fill="#ffffff" opacity="' + (i % 3 ? '.6' : '.95') + '"/>').join('')
+    + '<path d="M232 104 L86 24 L104 70 Z" fill="#ffeaa8" opacity=".85"/>'
+    + '<path d="M232 104 L104 40 L112 62 Z" fill="#fffbe6" opacity=".9"/>'
+    + xmGlow(232, 104, 26, '#fff6d0', .5)
+    + '<circle cx="232" cy="104" r="11" fill="#fffdf2"/>'
+    + '<circle cx="232" cy="104" r="6" fill="#ffffff"/>'
+    + '<rect x="0" y="196" width="320" height="76" fill="#eef4fc"/>'
+    + '<path d="M0 196 Q60 184 120 198 Q190 214 250 194 Q288 184 320 198 V240 H0 Z" fill="#ffffff"/>'
+    + G.pine(40, 200, 1.1, '#8fc4a8') + G.pine(76, 204, .8, '#a0cfb4') + G.pine(276, 198, 1, '#8fc4a8')
+    , '혜성이 긴 꼬리를 끌며 밤하늘을 지나가요');
+
+  XMAS.cometScope = xmasSvg(
+    '<rect x="0" y="-45" width="320" height="317" fill="#cbd6ee"/>'
+    + [[40, 20], [110, 44], [180, 10], [262, 26], [296, 74], [24, 72]].map((p, i) =>
+      '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 2 ? 1.8 : 2.4) + '" fill="#ffffff" opacity="' + (i % 3 ? '.55' : '.9') + '"/>').join('')
+    + '<path d="M92 62 L40 30 L50 54 Z" fill="#ffeaa8" opacity=".85"/>'
+    + xmGlow(92, 62, 15, '#fff6d0', .5) + '<circle cx="92" cy="62" r="8" fill="#fffdf2"/>'
+    + '<rect x="0" y="196" width="320" height="76" fill="#eef4fc"/>'
+    + '<path d="M0 196 Q64 186 128 200 Q196 214 256 196 Q290 186 320 200 V240 H0 Z" fill="#ffffff"/>'
+    + G.telescope(214, 208, 1.15)
+    + G.pose(168, 208, .95, 'hold', '#8fc9ff', { mouth: 'open' })
+    , '망원경으로 밤하늘의 혜성을 들여다봐요');
+
+  /* 10. decoration */
+  XMAS.decorationTree = xmasSvg(
+    xmRoom({ wall: '#fdf0e2', floor: '#e7cfb4' })
+    + xmGlow(160, 140, 86, '#fff0c8', .28)
+    + G.pine(160, 132, 2.35, '#3f8a5e')
+    + xmStar(160, 72, 1.15)
+    + xmOrnament(136, 128, .95) + xmOrnament(184, 126, .95, '#ffd166')
+    + xmOrnament(146, 158, .9, '#8fc9ff') + xmOrnament(176, 160, .9, '#f2a0b8')
+    + xmOrnament(156, 186, .85, '#ffd166') + xmOrnament(122, 172, .8, '#e8563f')
+    + xmOrnament(200, 172, .8, '#8fd4a0')
+    + G.sparkle(96, 96, .8) + G.sparkle(226, 82, .75) + G.sparkle(208, 148, .6)
+    , '트리에 공과 별을 달아 반짝반짝 꾸며요');
+
+  XMAS.decorationBox = xmasSvg(
+    xmRoom({ wall: '#fdf1e4', floor: '#e8d3b8' })
+    + G.pine(244, 136, 1.55, '#3f8a5e')
+    + xmStar(244, 96, .8)
+    + xmOrnament(230, 132, .7) + xmOrnament(258, 130, .7, '#ffd166') + xmOrnament(244, 158, .65, '#8fc9ff')
+    + '<rect x="48" y="140" width="92" height="46" rx="5" fill="#c9a67b"/>'
+    + '<rect x="48" y="132" width="92" height="12" rx="4" fill="#d9b78c"/>'
+    + '<rect x="42" y="126" width="104" height="12" rx="5" fill="#b98a5c"/>'
+    + xmOrnament(74, 116, .8) + xmOrnament(96, 120, .8, '#ffd166') + xmOrnament(118, 114, .8, '#8fd4a0')
+    + xmOrnament(86, 140, .7, '#f2a0b8') + xmOrnament(110, 142, .7, '#e8563f')
+    + G.pose(186, 186, .92, 'reach', '#8fce9c', { mouth: 'open' })
+    + xmOrnament(202, 118, .75, '#ffd166')
+    , '상자에서 장식품을 꺼내 나무에 하나씩 달아요');
+
+  /* =========================================================================
+     🎄 261130 팩 — 사진 속 영어 뜻 그대로
+     ========================================================================= */
+  const DEC30_DEF = {
+    id: '261130',
+    label: '261130',
+    short: '261130',
+    emoji: '🎄',
+    idPrefix: 'dec30',
+    words: [
+      {
+        word: 'Advent', pos: 'noun', en: 'The time before Christmas when people get ready to celebrate', ko: '대림절, 크리스마스를 준비하는 기간',
+        scenes: [
+          { html: XMAS.adventCalendar, cap: '크리스마스를 기다리며 달력의 창을 하나씩 열어요' },
+          { html: XMAS.adventWreath, cap: '대림절에는 화환의 초에 불을 하나씩 켜며 기다려요' }
+        ]
+      },
+      {
+        word: 'carol', pos: 'noun', en: 'A joyful song sung during the holiday season', ko: '캐럴, 크리스마스 노래',
+        scenes: [
+          { html: XMAS.carolSing, cap: '여럿이 모여 캐럴을 함께 부르며 노래해요' },
+          { html: XMAS.carolDoor, cap: '문 앞에서 이웃에게 캐럴을 들려줘요' }
+        ]
+      },
+      {
+        word: 'chimney', pos: 'noun', en: 'A tall structure on a house where smoke from a fireplace goes out', ko: '굴뚝',
+        scenes: [
+          { html: XMAS.chimneyHouse, cap: '집 지붕 위 굴뚝에서 연기가 뻐끔뻐끔 올라와요' },
+          { html: XMAS.chimneyFire, cap: '벽난로에 불을 피우고 양말을 걸어 두었어요' }
+        ]
+      },
+      {
+        word: 'icicle', pos: 'noun', en: 'A long, thin piece of ice that hangs down from something', ko: '고드름',
+        scenes: [
+          { html: XMAS.icicleEave, cap: '처마 끝에 고드름이 길게 매달려 있어요' },
+          { html: XMAS.icicleBranch, cap: '나뭇가지에 매달린 얼음이 햇빛에 반짝여요' }
+        ]
+      },
+      {
+        word: 'jingle', pos: 'noun', en: 'A light, ringing sound, like small bells', ko: '딸랑딸랑 울리는 소리',
+        scenes: [
+          { html: XMAS.jingleBells, cap: '작은 종들이 딸랑딸랑 맑은 소리를 내요' },
+          { html: XMAS.jingleShake, cap: '종을 흔들면 경쾌한 딸랑 소리가 퍼져요' }
+        ]
+      },
+      {
+        word: 'garland', pos: 'noun', en: 'A string of flowers, leaves, or decorations hung up for celebration', ko: '화환, 장식용 꽃줄',
+        scenes: [
+          { html: XMAS.garlandWall, cap: '벽에 꽃과 잎으로 엮은 장식 줄을 걸어 두르면 축제 분위기가 나요' },
+          { html: XMAS.garlandRail, cap: '난간에 초록 장식 줄을 둘러 감았어요' }
+        ]
+      },
+      {
+        word: 'festive', pos: 'adjective', en: 'Something that is cheerful and related to a celebration', ko: '축제 분위기의, 들뜬',
+        scenes: [
+          { html: XMAS.festiveRoom, cap: '방 안이 환하고 들뜬 축제 분위기로 가득해요' },
+          { html: XMAS.festiveTable, cap: '촛불을 켠 식탁이 축제 분위기를 만들어 줘요' }
+        ]
+      },
+      {
+        word: 'celebration', pos: 'noun', en: 'A joyful event where people gather to have fun', ko: '축하, 축하 잔치',
+        scenes: [
+          { html: XMAS.celebrationParty, cap: '사람들이 모여 웃고 즐겁게 축하해요' },
+          { html: XMAS.celebrationCake, cap: '케이크를 가운데 두고 다 함께 축하해요' }
+        ]
+      },
+      {
+        word: 'comet', pos: 'noun', en: 'A bright object in space with a tail that moves around the sun', ko: '혜성',
+        scenes: [
+          { html: XMAS.cometSky, cap: '혜성이 긴 꼬리를 끌며 밤하늘을 지나가요' },
+          { html: XMAS.cometScope, cap: '망원경으로 밤하늘의 혜성을 들여다봐요' }
+        ]
+      },
+      {
+        word: 'decoration', pos: 'noun', en: 'An item used to make a place look more beautiful and festive', ko: '장식, 장식품',
+        scenes: [
+          { html: XMAS.decorationTree, cap: '트리에 공과 별을 달아 반짝반짝 꾸며요' },
+          { html: XMAS.decorationBox, cap: '상자에서 장식품을 꺼내 나무에 하나씩 달아요' }
+        ]
+      }
+    ]
+  };
+
+  /* =========================================================================
      The quiz sheet — Jupiter Class, November. Test date 11월 23일.
      ========================================================================= */
   const NOV23_DEF = {
@@ -6214,7 +6703,7 @@
     { id: 'toeic1', label: '토익 베이직', short: '베이직', emoji: '💼', words: [] },
     { id: 'toeic2', label: '토익 600', short: '600', emoji: '🗂️', words: [] }
   ];
-  const PACKS = [buildGradePack(NOV26_DEF), buildSciencePack(NOV23_DEF), { id: '261120', label: '261120', short: '261120', emoji: '📸', words: BUILTIN }]
+  const PACKS = [buildSciencePack(DEC30_DEF), buildGradePack(NOV26_DEF), buildSciencePack(NOV23_DEF), { id: '261120', label: '261120', short: '261120', emoji: '📸', words: BUILTIN }]
     .concat(MIDDLE_PACK_DEFS.map(buildGradePack))
     .concat(HIGH_PACK_DEFS.map(buildGradePack))
     .concat(TOEIC_STUBS)
@@ -6224,7 +6713,7 @@
 
   /* Two levels on Home: a big category, then the packs inside it. */
   const CATEGORIES = [
-    { id: 'homework', label: '숙제단어', emoji: '📝', packs: ['261126', '261123', '261120'] },
+    { id: 'homework', label: '숙제단어', emoji: '📝', packs: ['261130', '261126', '261123', '261120'] },
     { id: 'elem', label: '초등단어', emoji: '🌱', packs: ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'] },
     { id: 'mid', label: '중등단어', emoji: '📘', packs: ['m1', 'm2', 'm3'] },
     { id: 'high', label: '고등단어', emoji: '🎓', packs: ['h1', 'h2', 'h3'] },
@@ -6378,7 +6867,7 @@
   const K_PACK = 'wg_pack_v1';
   const K_CAT = 'wg_cat_v1';
   const K_DAY = 'wg_day_v1';
-  const DEFAULT_PACK = '261126';
+  const DEFAULT_PACK = '261130';
 
   /* older devices saved a pack name, not a yymmdd id */
   const LEGACY_PACK = { today: '261120', photo: '261120', nov23: '261123' };
@@ -7463,6 +7952,18 @@
     'remarkable': ['Her drawing of the ocean was so [____] that the whole class clapped.', '느낌'],
     'volunteer': ['A [____] gives warm food to old people every Saturday and is not paid.', '사람'],
     'litter': ['Please put the [____] in the bin, not on the green grass.', '환경'],
+
+    /* 🎄 숙제단어 261130 — 12월 테마 */
+    'advent': ['In [____], the weeks before Christmas, our family lights a candle every Sunday.', '겨울'],
+    'carol': ['The children sang a [____] about a silent night at the school concert.', '노래'],
+    'chimney': ['Smoke from the fireplace rose up the [____] and out into the cold sky.', '집'],
+    'icicle': ['A long [____] hung from the roof and sparkled in the morning sun.', '겨울'],
+    'jingle': ['We heard the [____] of tiny bells when the horse pulled the sleigh.', '소리'],
+    'garland': ['Mom hung a green [____] with red berries above the front door.', '장식'],
+    'festive': ['The whole street looked [____] with warm lights and ribbons everywhere.', '분위기'],
+    'celebration': ['After the last exam, the class had a small [____] with cake and music.', '행사'],
+    'comet': ['Through the telescope we saw a bright [____] with a long tail in the night sky.', '우주'],
+    'decoration': ['She put one more [____] on the tree, a little golden star.', '장식'],
 
     /* 📝 261123 — 과학 */
     'volcano': ['In the science book, a big [____] threw red smoke into the sky.', '과학'],
