@@ -10188,25 +10188,23 @@
   } else {
     boot();
   }
-})();
-</script>
-
-<script>
-window.addEventListener('load', function () {
-  var grid = document.createElement('div');
-  grid.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px;font:13px sans-serif';
-  var head = document.createElement('div');
-  head.textContent = 'XMAS scene preview';
-  head.style.cssText = 'grid-column:1/-1;font-weight:700';
-  grid.appendChild(head);
-  Object.keys(XMAS).forEach(function (k) {
-    var box = document.createElement('div');
-    box.style.cssText = 'border:1px solid #bbb;border-radius:6px;padding:4px';
-    box.innerHTML = '<div style="padding:2px 4px;font-weight:600">' + k + '</div>' + XMAS[k];
-    grid.appendChild(box);
+  /* preview grid (temporary) */
+  window.addEventListener('load', function () {
+    var grid = document.createElement('div');
+    grid.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;overflow:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;padding:8px;font:13px sans-serif';
+    var head = document.createElement('div');
+    head.textContent = 'XMAS scene preview';
+    head.style.cssText = 'grid-column:1/-1;font-weight:700';
+    grid.appendChild(head);
+    Object.keys(XMAS).forEach(function (k) {
+      var box = document.createElement('div');
+      box.style.cssText = 'border:1px solid #bbb;border-radius:6px;padding:4px';
+      box.innerHTML = '<div style="padding:2px 4px;font-weight:600">' + k + '</div>' + XMAS[k];
+      grid.appendChild(box);
+    });
+    document.body.appendChild(grid);
   });
-  document.body.appendChild(grid);
-});
+})();
 </script>
 </body>
 </html>
