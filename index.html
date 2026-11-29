@@ -5288,7 +5288,6 @@
     (opt.pines || []).forEach(p => { out += G.pine(p[0], p[1], p[2], p[3] || '#8fc4a8'); });
     out += '<rect x="0" y="' + hz + '" width="320" height="' + (272 - hz) + '" fill="#f9fdff"/>';
     out += '<path d="M0 ' + hz + ' Q54 ' + (hz - 10) + ' 112 ' + (hz + 5) + ' Q176 ' + (hz + 22) + ' 240 ' + (hz - 2) + ' Q286 ' + (hz - 12) + ' 320 ' + (hz + 6) + ' V' + (hz + 30) + ' H0 Z" fill="#ffffff"/>';
-    out += '<path d="M6 ' + (hz + 54) + ' q40 -6 80 0 q40 6 80 0" fill="none" stroke="#eaf3fb" stroke-width="4" stroke-linecap="round"/>';
     return out;
   };
 
@@ -5409,9 +5408,9 @@
     out += '<rect x="-42" y="-2" width="84" height="5" fill="#6b5548"/>';
     out += '<rect x="-70" y="-106" width="140" height="12" rx="5" fill="#cfa87c"/>';
     if (stocking) {
-      out += '<path d="M-34 -104 h17 v22 q0 13 -9 13 q-8 0 -8 -11 Z" fill="#e8563f"/>';
-      out += '<rect x="-34" y="-104" width="17" height="7" rx="2" fill="#ffffff"/>';
-      out += '<path d="M-26 -74 q4 4 8 0" stroke="#ffffff" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+      out += '<path d="M-62 -102 h15 v20 q0 12 -8 12 q-7 0 -7 -10 Z" fill="#e8563f"/>';
+      out += '<rect x="-62" y="-102" width="15" height="6" rx="2" fill="#ffffff"/>';
+      out += '<path d="M-55 -76 q3 4 7 0" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
     }
     out += '</g>';
     return out;
@@ -5423,14 +5422,15 @@
   const xmComet = (hx, hy, rot, len, s) => {
     const L = len || 108;
     const k = s || 1;
+    const tail = (w, op, col) => '<path d="M0 0 Q' + (-L * .42) + ' ' + (-w * .1) + ' ' + (-L) + ' ' + (-w) + ' Q' + (-L * .5) + ' ' + (w * .18) + ' 0 0 Z" fill="' + col + '" opacity="' + op + '"/>';
     return '<g transform="translate(' + hx + ' ' + hy + ') rotate(' + rot + ') scale(' + k + ')">'
-      + '<path d="M0 0 L' + (-L) + ' -20 L' + (-L) + ' 20 Z" fill="#ffe9a8" opacity=".45"/>'
-      + '<path d="M0 0 L' + (-L * .92) + ' -12 L' + (-L * .92) + ' 12 Z" fill="#fff4cd" opacity=".75"/>'
-      + '<path d="M0 0 L' + (-L * .8) + ' -5 L' + (-L * .8) + ' 5 Z" fill="#fffdf0" opacity=".95"/>'
+      + tail(26, '.38', '#ffe1a0')
+      + tail(15, '.62', '#fff0c9')
+      + tail(6, '.9', '#fffdf0')
       + '</g>'
-      + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (20 * k) + '" fill="#fff6d0" opacity=".28"/>'
-      + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (11 * k) + '" fill="#fffbe6"/>'
-      + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (5.5 * k) + '" fill="#ffffff"/>';
+      + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (19 * k) + '" fill="#fff6d0" opacity=".3"/>'
+      + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (10 * k) + '" fill="#fffbe6"/>'
+      + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (5 * k) + '" fill="#ffffff"/>';
   };
 
   /* =========================================================================
@@ -5441,7 +5441,8 @@
   /* 1. Advent */
   XMAS.adventCalendar = xmasSvg(
     xmRoom({ wall: '#fdf1e3' })
-    + '<path d="M159 22 V6" stroke="#c98f6a" stroke-width="4" stroke-linecap="round"/>'
+    + '<path d="M159 22 v-8" stroke="#c98f6a" stroke-width="4" stroke-linecap="round"/>'
+    + '<path d="M159 14 q-11 -9 -15 1 q-3 9 15 8 q18 1 15 -8 q-4 -10 -15 -1 Z" fill="#d94b3a"/>'
     + '<rect x="84" y="22" width="150" height="142" rx="10" fill="#e8563f"/>'
     + '<rect x="90" y="28" width="138" height="130" rx="6" fill="#fff8ef"/>'
     + xmAdventGrid(94, 34)
@@ -5541,7 +5542,7 @@
 
   /* 5. jingle */
   XMAS.jingleBells = xmasSvg(
-    xmRoom({ wall: '#fdf3e8', window: [26, 22, 66, 54] })
+    xmRoom({ wall: '#fdf3e8' })
     + '<path d="M46 40 Q160 66 274 40" stroke="#e8563f" stroke-width="7" fill="none" stroke-linecap="round"/>'
     + '<path d="M96 49 v24 M160 53 v22 M224 49 v24" stroke="#c9a06b" stroke-width="2.6" stroke-linecap="round"/>'
     + xmBell(96, 110, 1.35) + xmBell(160, 114, 1.45) + xmBell(224, 110, 1.35)
@@ -5554,11 +5555,11 @@
   XMAS.jingleShake = xmasSvg(
     xmRoom({ wall: '#fdf1e4', floor: '#e9d6bd' })
     + G.pose(150, 182, 1.08, 'hold', '#8fce9c', { mouth: 'open' })
-    + xmBell(124, 126, .92) + xmBell(176, 126, .92)
-    + '<path d="M106 104 q-14 10 -4 24" stroke="#ffb703" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
-    + '<path d="M194 104 q14 10 4 24" stroke="#ffb703" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
-    + '<path d="M114 82 q-12 8 -6 18" stroke="#ffd166" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
-    + '<path d="M186 82 q12 8 6 18" stroke="#ffd166" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+    + xmBell(126, 150, .86) + xmBell(174, 150, .86)
+    + '<path d="M100 124 q-16 12 -6 28" stroke="#ffb703" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M200 124 q16 12 6 28" stroke="#ffb703" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M108 100 q-13 9 -7 20" stroke="#ffd166" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+    + '<path d="M192 100 q13 9 7 20" stroke="#ffd166" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
     + G.sparkle(66, 76, .8) + G.sparkle(238, 68, .7)
     , '종을 흔들면 경쾌한 딸랑 소리가 퍼져요');
 
@@ -5566,9 +5567,9 @@
   XMAS.garlandWall = xmasSvg(
     xmRoom({ wall: '#fbf1e6' })
     + xmGarland(14, 30, 306, 30, 44)
-    + G.table(160, 166, 1.35)
-    + xmCandle(114, 155, 22, true) + xmCandle(206, 155, 22, true)
-    + G.cup(160, 136, .95, '#ffe0b8')
+    + G.table(160, 168, 1.55)
+    + xmCandle(112, 156, 24, true) + xmCandle(208, 156, 24, true)
+    + G.cup(160, 140, 1.0, '#ffe0b8')
     , '벽에 꽃과 잎으로 엮은 장식 줄을 걸어 두르면 축제 분위기가 나요');
 
   XMAS.garlandRail = xmasSvg(
@@ -5603,9 +5604,9 @@
     xmRoom({ wall: '#fbeedd', floor: '#e8d2b8' })
     + xmGarland(30, 30, 290, 30, 40)
     + G.table(160, 168, 1.55)
-    + xmCandle(110, 156, 26, true) + xmCandle(212, 156, 26, true)
-    + G.food2(160, 148, .9, 'cake2') + G.food2(186, 150, .8, 'cookie')
-    + G.cup(246, 141, .85, '#ffe0b8')
+    + xmCandle(108, 156, 26, true) + xmCandle(212, 156, 26, true)
+    + G.bowl(160, 150, 1.05)
+    + G.cup(240, 141, .85, '#ffe0b8')
     , '촛불을 켠 식탁이 축제 분위기를 만들어 줘요');
 
   /* 8. celebration */
@@ -5620,7 +5621,7 @@
   XMAS.celebrationCake = xmasSvg(
     xmRoom({ wall: '#fdf0e4', floor: '#e7d1b6' })
     + G.table(160, 176, 1.3)
-    + G.cake(160, 128, 1.45)
+    + G.cake(160, 136, 1.45)
     + G.pose(72, 186, .95, 'up', '#f2a0b8', { mouth: 'open' })
     + G.pose(250, 186, .95, 'up', '#8fc9ff', { mouth: 'open' })
     + xmConfetti([[40, 40], [110, 24], [190, 20], [262, 44], [296, 86], [22, 96]])
@@ -5632,9 +5633,9 @@
     '<rect x="0" y="-45" width="320" height="317" fill="#c8d4ee"/>'
     + [[36, 14], [92, 40], [140, 6], [212, 12], [290, 40], [64, 92], [246, 134], [30, 130], [300, 96]].map((p, i) =>
       '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 2 ? 1.8 : 2.5) + '" fill="#ffffff" opacity="' + (i % 3 ? '.6' : '.95') + '"/>').join('')
-    + xmComet(236, 104, -18, 132, 1)
-    + '<rect x="0" y="200" width="320" height="72" fill="#eef4fc"/>'
-    + '<path d="M0 200 Q60 188 120 202 Q190 218 250 198 Q288 188 320 202 V240 H0 Z" fill="#ffffff"/>'
+    + xmComet(232, 108, 20, 140, 1)
+    + '<rect x="0" y="200" width="320" height="72" fill="#f2f7fd"/>'
+    + '<path d="M0 200 Q60 188 120 202 Q190 218 250 198 Q288 188 320 202 V272 H0 Z" fill="#ffffff"/>'
     + G.pine(40, 204, 1.05, '#8fc4a8') + G.pine(74, 208, .78, '#a0cfb4') + G.pine(278, 202, .95, '#8fc4a8')
     , '혜성이 긴 꼬리를 끌며 밤하늘을 지나가요');
 
@@ -5642,22 +5643,22 @@
     '<rect x="0" y="-45" width="320" height="317" fill="#cbd6ee"/>'
     + [[40, 20], [110, 44], [180, 10], [262, 26], [296, 74], [24, 72]].map((p, i) =>
       '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (i % 2 ? 1.8 : 2.4) + '" fill="#ffffff" opacity="' + (i % 3 ? '.55' : '.9') + '"/>').join('')
-    + xmComet(96, 66, -18, 72, .82)
-    + '<rect x="0" y="202" width="320" height="70" fill="#eef4fc"/>'
-    + '<path d="M0 202 Q64 190 128 204 Q196 220 256 200 Q290 190 320 204 V240 H0 Z" fill="#ffffff"/>'
-    + G.telescope(238, 214, 1.0)
-    + G.pose(140, 214, .98, 'hold', '#8fc9ff', { mouth: 'open' })
-    + G.sparkle(170, 88, .7)
+    + xmComet(248, 74, 20, 78, .85)
+    + '<rect x="0" y="202" width="320" height="70" fill="#f2f7fd"/>'
+    + '<path d="M0 202 Q64 190 128 204 Q196 220 256 200 Q290 190 320 204 V272 H0 Z" fill="#ffffff"/>'
+    + G.telescope(238, 216, .95)
+    + G.pose(138, 216, 1.0, 'hold', '#8fc9ff', { mouth: 'open' })
+    + G.sparkle(176, 96, .7)
     , '망원경 옆에서 밤하늘의 혜성을 올려다봐요');
 
   /* 10. decoration */
   XMAS.decorationTree = xmasSvg(
     xmRoom({ wall: '#fdf0e2', floor: '#e7cfb4' })
-    + G.pine(160, 132, 2.35, '#3f8a5e')
-    + xmStar(160, 72, 1.15)
-    + xmOrnament(160, 96, .8) + xmOrnament(147, 118, .8, '#ffd166') + xmOrnament(173, 118, .8, '#8fc9ff')
-    + xmOrnament(136, 142, .8, '#f2a0b8') + xmOrnament(160, 146, .8, '#ffd166') + xmOrnament(184, 142, .8, '#e8563f')
-    + xmOrnament(126, 166, .72, '#8fc9ff') + xmOrnament(160, 168, .72, '#ffd166') + xmOrnament(194, 166, .72, '#8fd4a0')
+    + G.pine(160, 138, 2.6, '#3f8a5e')
+    + xmStar(160, 70, 1.2)
+    + xmOrnament(160, 94, .82) + xmOrnament(146, 118, .82, '#ffd166') + xmOrnament(174, 118, .82, '#8fc9ff')
+    + xmOrnament(133, 146, .82, '#f2a0b8') + xmOrnament(160, 150, .82, '#ffd166') + xmOrnament(187, 146, .82, '#e8563f')
+    + xmOrnament(121, 174, .74, '#8fc9ff') + xmOrnament(160, 176, .74, '#ffd166') + xmOrnament(199, 174, .74, '#8fd4a0')
     + G.sparkle(96, 96, .8) + G.sparkle(226, 82, .75) + G.sparkle(206, 150, .6)
     , '트리에 공과 별을 달아 반짝반짝 꾸며요');
 
