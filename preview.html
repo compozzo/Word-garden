@@ -1136,6 +1136,10 @@
    ========================================================================= */
 (function(){
   'use strict';
+  window.__wgErr = [];
+  window.addEventListener('error', function (e) { window.__wgErr.push('ERR ' + (e.message || '') + ' @' + (e.lineno || 0)); });
+  window.addEventListener('unhandledrejection', function (e) { window.__wgErr.push('REJ ' + (e.reason && e.reason.message ? e.reason.message : e.reason)); });
+
 
   /* ------------------------- tiny helpers ------------------------- */
   const $ = (sel, root) => (root || document).querySelector(sel);
@@ -10205,12 +10209,12 @@
         grid.appendChild(box);
       });
       document.body.appendChild(grid);
-      document.title = 'preview ok ' + Object.keys(XMAS).length;
+      document.title = 'preview ok ' + Object.keys(XMAS).length + ' err:' + (window.__wgErr || []).join(' | ');
     } catch (e) {
       document.title = 'preview error: ' + e;
     }
   }
-  setTimeout(wgPreviewGrid, 900);
+  setTimeout(wgPreviewGrid, 1200);
 })();
 </script>
 </body>
