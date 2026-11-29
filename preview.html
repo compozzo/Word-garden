@@ -5428,11 +5428,12 @@
     const k = s || 1;
     const tail = (w, op, col) => '<path d="M0 0 Q' + (-L * .42) + ' ' + (-w * .1) + ' ' + (-L) + ' ' + (-w) + ' Q' + (-L * .5) + ' ' + (w * .18) + ' 0 0 Z" fill="' + col + '" opacity="' + op + '"/>';
     return '<g transform="translate(' + hx + ' ' + hy + ') rotate(' + rot + ') scale(' + k + ')">'
-      + tail(26, '.38', '#ffe1a0')
-      + tail(15, '.62', '#fff0c9')
-      + tail(6, '.9', '#fffdf0')
+      + tail(34, '.42', '#ffe8b0')
+      + tail(20, '.66', '#fff3d4')
+      + tail(9, '.92', '#fffdf0')
       + '</g>'
-      + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (19 * k) + '" fill="#fff6d0" opacity=".3"/>'
+      + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (30 * k) + '" fill="#ffffff" opacity=".13"/>'
+      + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (19 * k) + '" fill="#fffdf4" opacity=".22"/>'
       + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (10 * k) + '" fill="#fffbe6"/>'
       + '<circle cx="' + hx + '" cy="' + hy + '" r="' + (5 * k) + '" fill="#ffffff"/>';
   };
@@ -5658,11 +5659,11 @@
   /* 10. decoration */
   XMAS.decorationTree = xmasSvg(
     xmRoom({ wall: '#fdf0e2', floor: '#e7cfb4' })
-    + G.pine(160, 138, 2.6, '#3f8a5e')
-    + xmStar(160, 70, 1.2)
-    + xmOrnament(160, 94, .82) + xmOrnament(146, 118, .82, '#ffd166') + xmOrnament(174, 118, .82, '#8fc9ff')
-    + xmOrnament(133, 146, .82, '#f2a0b8') + xmOrnament(160, 150, .82, '#ffd166') + xmOrnament(187, 146, .82, '#e8563f')
-    + xmOrnament(121, 174, .74, '#8fc9ff') + xmOrnament(160, 176, .74, '#ffd166') + xmOrnament(199, 174, .74, '#8fd4a0')
+    + G.pine(160, 130, 2.6, '#3f8a5e')
+    + xmStar(160, 62, 1.2)
+    + xmOrnament(160, 86, .82) + xmOrnament(146, 110, .82, '#ffd166') + xmOrnament(174, 110, .82, '#8fc9ff')
+    + xmOrnament(133, 138, .82, '#f2a0b8') + xmOrnament(160, 142, .82, '#ffd166') + xmOrnament(187, 138, .82, '#e8563f')
+    + xmOrnament(121, 166, .74, '#8fc9ff') + xmOrnament(160, 168, .74, '#ffd166') + xmOrnament(199, 166, .74, '#8fd4a0')
     + G.sparkle(96, 96, .8) + G.sparkle(226, 82, .75) + G.sparkle(206, 150, .6)
     , '트리에 공과 별을 달아 반짝반짝 꾸며요');
 
@@ -5674,6 +5675,9 @@
     + xmOrnament(252, 164, .62, '#e8563f')
     + '<rect x="44" y="140" width="92" height="46" rx="5" fill="#c9a67b"/>'
     + '<rect x="40" y="126" width="100" height="14" rx="5" fill="#b98a5c"/>'
+    + '<rect x="84" y="126" width="12" height="60" fill="#e8563f"/>'
+    + '<rect x="84" y="126" width="12" height="14" fill="#d94b3a"/>'
+    + '<path d="M90 126 q-14 -12 -18 -2 q-3 10 18 2 q21 8 18 -2 q-4 -10 -18 2 Z" fill="#e8563f"/>'
     + xmOrnament(64, 116, .78) + xmOrnament(88, 120, .78, '#ffd166') + xmOrnament(112, 116, .78, '#8fd4a0')
     + xmOrnament(76, 146, .66, '#f2a0b8') + xmOrnament(104, 148, .66, '#e8563f')
     + G.pose(176, 190, .92, 'reach', '#8fce9c', { mouth: 'open' })
