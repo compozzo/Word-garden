@@ -6893,6 +6893,7 @@
   const K_CAT = 'wg_cat_v1';
   const K_DAY = 'wg_day_v1';
   const DEFAULT_PACK = '261130';
+  const K_PACK_MOVED = 'wg_pack_moved_261130';
 
   /* older devices saved a pack name, not a yymmdd id */
   const LEGACY_PACK = { today: '261120', photo: '261120', nov23: '261123' };
@@ -6922,6 +6923,13 @@
     let saved = store.get(K_PACK, DEFAULT_PACK);
     if (LEGACY_PACK[saved]) saved = LEGACY_PACK[saved];
     if (!packById(saved)) saved = DEFAULT_PACK;
+    /* one time only: a device still on the old default follows the newest
+       homework list, while an explicitly picked 261120 or 261123 stays */
+    if (saved === '261126' && !store.get(K_PACK_MOVED, false)) {
+      saved = DEFAULT_PACK;
+      store.set(K_PACK, saved);
+      store.set(K_PACK_MOVED, true);
+    }
 
     let savedCat = store.get(K_CAT, '');
     if (!categoryById(savedCat)) {

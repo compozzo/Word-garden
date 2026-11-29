@@ -42,9 +42,12 @@ The `전체 대본 / 핵심 빈칸 / 첫 단어 힌트` switch is the memorising
 
 `📝 숙제단어` holds the homework spelling lists, named by test date:
 
-- `261126` — 7-3 Spelling List, test date November 26th, 2026 (12 words: ugliness ~ litter), the default pack on a fresh device. Twelve words divide into four clean rounds in Test Stage (1–3, 4–6, 7–9, 10–12).
+- `261130` — the Jupiter Class December theme quiz, test date November 30th, 2026 (10 words: Advent ~ decoration), the default pack on a fresh device and the first pill in the strip.
+- `261126` — 7-3 Spelling List, test date November 26th, 2026 (12 words: ugliness ~ litter). Twelve words divide into four clean rounds in Test Stage (1–3, 4–6, 7–9, 10–12).
 - `261123` — the Jupiter Class November quiz (11월 23일 테스트).
 - `261120` — the environment unit (오늘의 단어장).
+
+`🎄 261130` is the December theme quiz (test date 11월 30일): Advent, carol, chimney, icicle, jingle, garland, festive, celebration, comet, decoration, in sheet order, with the sheet's own English definitions. Each word carries two situations, drawn by a Christmas set of helpers (`xmasSvg`, `xmRoom`, `xmSnow`, `xmWreath`, `xmGarland`, `xmBell`, `xmOrnament`, `xmComet`, plus the `XMAS` scene table) on the same tall canvas as the grade packs. The celebration words are the reason the pictures differ so much from one another: carol is people singing, garland is a leafy string, festive is a glowing room and a candle-lit table, celebration is a party with cake, decoration is ornaments going onto a tree, so Test Stage cannot confuse them. Ten words need no Day row, so Learn Stage and Test Stage use the whole pack at once.
 
 `📝 261123` is the Jupiter Class November theme quiz (test date 11월 23일): Volcano, Magma, Lava, Ozone, Evaporation, Pollution, Oxygen, Conserve, Carbon Dioxide, Greenhouse Gas, in sheet order. It sits first in the pack strip and is the pack a device shows until another one is picked. Its twenty pictures are drawn by their own set of helpers (`sciSvg`, `sciBack`, `sciSmoke`, `sciSub`, `sciMol`, `sciTag`, plus the `SCI` scene table) because the science words that look alike on paper — magma/lava, ozone/oxygen, carbon dioxide/greenhouse gas — need two clearly different situations each. Gas formulas (`O₃`, `O₂`, `CO₂`) are drawn as separate `text` runs with an explicit subscript, not as a translatable word.
 
