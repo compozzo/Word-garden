@@ -5764,6 +5764,210 @@
   };
 
   /* =========================================================================
+     A few parts the December homework lists needed and the kit did not have:
+     a sand dune, a tree bauble, and confetti in the air.
+     ========================================================================= */
+  Object.assign(G, {
+    sandDune: (x, y, s) => gWrap(x, y, s,
+      '<path d="M-72 30 Q-26 -30 22 -8 Q52 4 72 30 Z" fill="#f2d79a"/>'
+      + '<path d="M-72 30 Q-28 -6 10 8 Q42 20 72 30 Z" fill="#e8c887"/>'
+      + '<path d="M-46 8 Q-24 -10 -4 0" fill="none" stroke="#f7e6b8" stroke-width="3.4" stroke-linecap="round"/>'
+      + '<path d="M8 -2 Q32 6 56 18" fill="none" stroke="#f7e6b8" stroke-width="3" stroke-linecap="round"/>'
+      + '<circle cx="16" cy="16" r="1.8" fill="#d9b877"/><circle cx="-14" cy="18" r="1.6" fill="#d9b877"/>'
+      + '<circle cx="42" cy="22" r="1.6" fill="#d9b877"/>'),
+    bauble: (x, y, s, c) => gWrap(x, y, s,
+      '<circle r="16" fill="' + (c || '#e8563f') + '"/>'
+      + '<circle cx="-5" cy="-5" r="5" fill="#ffffff" opacity=".45"/>'
+      + '<rect x="-4" y="-22" width="8" height="7" rx="2" fill="#c9a67b"/>'
+      + '<path d="M0 -22 q0 -8 -7 -10" fill="none" stroke="#c9a67b" stroke-width="2.4" stroke-linecap="round"/>'),
+    confettiBits: (x, y, s) => gWrap(x, y, s,
+      [[-46, -26, '#ff6f6f'], [-22, -38, '#ffd166'], [6, -30, '#8fc9ff'], [34, -40, '#8fd4a0'],
+       [54, -22, '#f2a0b8'], [-58, 4, '#c9a6e8'], [-30, 12, '#8fd4a0'], [2, 2, '#ff6f6f'],
+       [30, 8, '#ffd166'], [56, 6, '#8fc9ff'], [-6, 26, '#f2a0b8'], [22, 28, '#c9a6e8']]
+        .map(p => '<rect x="' + (p[0] - 5) + '" y="' + (p[1] - 3) + '" width="10" height="6" rx="1.6" fill="' + p[2]
+          + '" transform="rotate(' + (p[0] * 7) + ' ' + p[0] + ' ' + p[1] + ')"/>').join(''))
+  });
+
+  /* =========================================================================
+     📝 숙제단어 261203 — 7-3 Spelling List, 시험 12월 3일 (12단어)
+     The words and the English meanings are exactly what the worksheet says.
+     ========================================================================= */
+  const DEC03_DEF = {
+    id: '261203',
+    label: '261203',
+    short: '261203',
+    emoji: '📝',
+    words: [
+      {
+        word: 'issue', pos: 'noun', en: 'a problem', ko: '문제, 이슈',
+        art: [
+          ['paper', [['docSheet', 132, 120, 1.5], ['crossMark', 226, 104, 1.05], ['qmark', 62, 96, .9]], '숙제 종이에 엑스 표시가 되어 있어요 — 뭔가 문제가 생겼어요'],
+          ['city', [['ride', 92, 152, 1.15, 'car'], ['ride', 202, 150, 1.05, 'taxi2'], ['trafficLight', 284, 138, .8]], '차들이 길에 멈춰 서서 길이 막혔어요 — 문제가 생겼어요']
+        ]
+      },
+      {
+        word: 'variety', pos: 'noun', en: 'many different types of things', ko: '여러 가지, 가지각색',
+        art: [
+          ['meadow', [['basket', 160, 156, 1.35], ['apple', 122, 130, 1.1], ['strawberry', 154, 136, 1.05], ['carrot', 188, 132, 1], ['broccoli', 216, 134, .95]], '바구니에 서로 다른 과일과 채소가 가득 담겨 있어요'],
+          ['paper', [['swatch', 92, 116, .95, '#ff6f6f'], ['swatch', 160, 100, .95, '#8fc9ff'], ['swatch', 228, 116, .95, '#8fd4a0'], ['swatch', 126, 158, .95, '#ffd166'], ['swatch', 196, 158, .95, '#c9a6e8']], '여러 가지 색과 모양이 가지런히 모여 있어요']
+        ]
+      },
+      {
+        word: 'trustworthy', pos: 'adjective', en: 'believable', ko: '믿을 만한, 신뢰할 수 있는',
+        art: [
+          ['paper', [['contract', 120, 116, 1.4], ['stamp', 158, 168, 1.2], ['shieldCheck', 238, 104, 1.25]], '도장을 꾹 찍은 약속은 믿을 수 있어요'],
+          ['meadow', [['kidStand', 124, 190, 1, '#8fc9ff'], ['dog', 206, 182, 1.05], ['check', 74, 84, 1.2], ['heart', 258, 74, .85, '#ffb3c7']], '한 번 약속하면 꼭 지키는 친구라서 믿을 수 있어요']
+        ]
+      },
+      {
+        word: 'homemade', pos: 'adjective', en: 'made or prepared at home', ko: '집에서 만든',
+        art: [
+          ['indoor', [['table', 160, 164, 1.4], ['cake', 160, 120, 1.15], ['cup', 236, 146, .95, '#ffe0b8']], '집에서 직접 구운 케이크를 식탁에 올렸어요'],
+          ['indoor', [['food2', 108, 142, 1.35, 'bread'], ['food2', 196, 146, 1.25, 'jam'], ['furni', 258, 144, 1.25, 'knife']], '집에서 만든 잼을 빵에 발라 먹어요']
+        ]
+      },
+      {
+        word: 'judge', pos: 'verb', en: 'to form an opinion about something or someone', ko: '판단하다, 심사하다',
+        art: [
+          ['paper', [['docSheet', 118, 122, 1.5], ['gavel', 214, 120, 1.2], ['scale', 266, 134, .85]], '서류를 살펴보고 옳은지 그른지 판단해요'],
+          ['room', [['easel', 96, 160, 1.1], ['easel', 226, 160, 1.1], ['kidStand', 160, 196, .95, '#ffd166']], '두 그림을 나란히 두고 어느 쪽이 더 좋은지 판단해요']
+        ]
+      },
+      {
+        word: 'expert', pos: 'noun', en: 'a person with a special skill or knowledge', ko: '전문가',
+        art: [
+          ['indoor', [['worker', 140, 172, 1.05, 'scientist'], ['flask', 232, 130, 1.15], ['bulb', 84, 100, .85]], '오랫동안 연구해 온 과학자는 자기 분야의 전문가예요'],
+          ['indoor', [['toolbox', 118, 156, 1.2], ['hammer', 186, 148, 1.05], ['gear', 238, 128, 1.15], ['medal', 70, 92, .95]], '도구를 능숙하게 다루는 사람은 그 일의 전문가예요']
+        ]
+      },
+      {
+        word: 'participate', pos: 'verb', en: 'to take part in', ko: '참여하다, 참가하다',
+        art: [
+          ['meadow', [['hurdle', 150, 186, 1.2], ['kidJump', 150, 150, 1.2, '#f26d6d'], ['flag', 266, 130, 1.1]], '달리기 경주에 함께 뛰어 참가해요'],
+          ['room', [['board', 160, 96, 1], ['kidStand', 106, 194, .95, '#8fc9ff', { arms: 'up' }], ['kidStand', 214, 194, .95, '#8fd4a0']], '수업 시간에 손을 들고 함께 활동에 참여해요']
+        ]
+      },
+      {
+        word: 'courteous', pos: 'adjective', en: 'polite', ko: '예의 바른, 정중한',
+        art: [
+          ['indoor', [['door', 254, 186, 1.2], ['pose', 144, 192, 1, 'wave', '#8fc9ff'], ['heart', 78, 104, .8, '#ffb3c7']], '손님을 문 앞에서 반갑게 맞으며 공손하게 인사해요'],
+          ['paper', [['envelope', 148, 128, 1.55], ['heart', 148, 100, .85, '#ff8f8f'], ['sparkle', 250, 84, .8]], '고맙다는 마음을 예의 바르게 편지로 전해요']
+        ]
+      },
+      {
+        word: 'mood', pos: 'noun', en: 'the way you feel at a particular time', ko: '기분, 기운',
+        art: [
+          ['paper', [['smiley', 108, 116, 1.5, 'happy'], ['smiley', 214, 116, 1.5, 'sad']], '기분이 좋을 때와 슬플 때 표정이 이렇게 달라요'],
+          ['meadow', [['kidJump', 148, 196, 1.15, '#ffd166'], ['balloon', 236, 96, 1.1, '#ffb3c7'], ['sparkle', 80, 88, .9]], '기분이 좋아서 폴짝 뛰어요']
+        ]
+      },
+      {
+        word: 'peninsula', pos: 'noun', en: 'a piece of land surrounded by water on three sides', ko: '반도',
+        art: [
+          ['water', [['nature2', 92, 148, 2, 'hill'], ['waves', 226, 146, 1.2, '#9fd6ee'], ['waves', 176, 182, 1, '#9fd6ee'], ['fish', 264, 104, .9]], '삼면이 물로 둘러싸인 땅, 반도가 바다로 길게 뻗어 있어요'],
+          ['paper', [['map', 160, 128, 1.5], ['pin', 194, 102, .95]], '지도에서 바다로 길게 뻗은 반도를 찾아요']
+        ]
+      },
+      {
+        word: 'generous', pos: 'adjective', en: 'willing to give or share', ko: '너그러운, 관대한',
+        art: [
+          ['indoor', [['kidStand', 116, 192, 1, '#ffd166', { arms: 'up' }], ['kidStand', 208, 192, 1, '#8fc9ff'], ['heart', 162, 120, 1.15, '#ff8f8f']], '아끼는 것을 친구에게 아낌없이 나눠 줘요'],
+          ['meadow', [['basket', 128, 158, 1.4], ['apple', 96, 130, .95], ['apple', 156, 132, .95], ['kidStand', 236, 190, .95, '#8fd4a0', { arms: 'up' }]], '바구니 가득 담은 과일을 기꺼이 나눠 줘요']
+        ]
+      },
+      {
+        word: 'dune', pos: 'noun', en: 'a sand hill formed by the wind', ko: '모래 언덕',
+        art: [
+          ['paper', [['sandDune', 160, 174, 2.4], ['sandDune', 52, 206, 1.2], ['wind', 84, 80, 1.2], ['cloud', 248, 60, .75]], '바람이 모래를 밀어 올려 언덕을 만들어요'],
+          ['paper', [['sandDune', 160, 182, 2.6], ['sandDune', 246, 208, 1.15], ['trail', 106, 156, 1.2], ['wind', 46, 84, 1]], '바람이 지나간 자리에 모래 언덕이 길게 이어져요']
+        ]
+      }
+    ]
+  };
+
+  /* =========================================================================
+     🪐 숙제단어 261207 — Jupiter Class, December theme. 시험 12월 7일 (10단어)
+     ========================================================================= */
+  const DEC07_DEF = {
+    id: '261207',
+    label: '261207',
+    short: '261207',
+    emoji: '🪐',
+    words: [
+      {
+        word: 'delighted', pos: 'adjective', en: 'Very happy.', ko: '아주 기쁜, 매우 기뻐하는',
+        art: [
+          ['room', [['kidJump', 130, 196, 1.15, '#ffd166'], ['kidJump', 214, 192, 1.05, '#f2a0b8'], ['sparkle', 92, 88, .9]], '너무 기뻐서 둘이 함께 폴짝폴짝 뛰어요'],
+          ['indoor', [['table', 160, 164, 1.4], ['cake', 160, 120, 1.15], ['kidStand', 62, 190, .95, '#8fc9ff', { arms: 'up' }], ['kidStand', 258, 190, .95, '#8fd4a0', { arms: 'up' }]], '생일 케이크를 보고 아주 기뻐하며 좋아해요']
+        ]
+      },
+      {
+        word: 'temple', pos: 'noun', en: 'A building where people go to worship.', ko: '사원, 절',
+        art: [
+          ['meadow', [['tree', 62, 174, 1.05], ['temple', 156, 178, 1.45], ['pine', 252, 172, 1.05, '#8fc4a8']], '사람들이 예배하러 모이는 사원이에요'],
+          ['meadow', [['temple', 122, 172, 1.1], ['pose', 238, 192, .95, 'kneel', '#8fc9ff'], ['sparkle', 84, 100, .7]], '사원 앞에서 조용히 무릎을 꿇고 기도해요']
+        ]
+      },
+      {
+        word: 'heritage', pos: 'noun', en: 'Traditions and things passed down from family or culture.', ko: '유산, 대대로 물려받은 것',
+        art: [
+          ['meadow', [['place2', 150, 172, 1.25, 'museum'], ['tree', 58, 174, .95]], '박물관에 옛사람들이 남긴 유산이 전시되어 있어요'],
+          ['paper', [['scroll', 130, 124, 1.55], ['lantern', 232, 124, 1.15, '#ff8f8f'], ['heart', 66, 124, .85, '#ffb3c7']], '할머니에게 물려받은 두루마리와 등불은 소중한 유산이에요']
+        ]
+      },
+      {
+        word: 'unwrap', pos: 'verb', en: 'To take off the wrapping from something.', ko: '포장을 뜯다, 벗기다',
+        art: [
+          ['indoor', [['tool2', 196, 158, 1.45, 'gift'], ['pose', 116, 192, 1, 'reach', '#8fc9ff'], ['sparkle', 74, 88, .8]], '선물 상자의 포장을 사각사각 뜯어요'],
+          ['indoor', [['boxCard', 130, 162, 1.5], ['tool2', 226, 156, 1.2, 'ribbon'], ['sparkle', 84, 92, .8]], '포장을 벗기면 안에 있던 것이 드러나요']
+        ]
+      },
+      {
+        word: 'represent', pos: 'verb', en: 'To stand for or symbolize something.', ko: '나타내다, 대표하다',
+        art: [
+          ['paper', [['flag', 116, 142, 1.7, '#8fc9ff'], ['earth', 230, 116, 36]], '깃발은 그 나라를 대표해요'],
+          ['meadow', [['medal', 132, 140, 1.45], ['trophy', 224, 156, 1.1], ['sparkle', 68, 90, .8]], '메달은 그 경기에서 최고였다는 것을 나타내요']
+        ]
+      },
+      {
+        word: 'recognize', pos: 'verb', en: 'To know or identify something or someone you have seen before.', ko: '알아보다, 알아보고 인식하다',
+        art: [
+          ['city', [['kidStand', 108, 186, 1, '#8fc9ff', { arms: 'up' }], ['kidStand', 212, 186, 1, '#ffd166'], ['heart', 160, 104, .9, '#ffb3c7']], '멀리서도 오랜 친구를 한눈에 알아봐요'],
+          ['paper', [['photo', 122, 128, 1.5], ['eyeBig', 228, 116, 1.15], ['check', 254, 168, 1]], '사진을 보고 예전에 본 사람이라고 알아봐요']
+        ]
+      },
+      {
+        word: 'confetti', pos: 'noun', en: 'Small pieces of colored paper thrown during celebrations.', ko: '색종이 조각, 꽃가루',
+        art: [
+          ['room', [['confettiBits', 160, 112, 1.5], ['balloon', 56, 84, .95, '#ffb3c7'], ['kidJump', 200, 194, 1, '#8fd4a0']], '축하할 때 하늘로 색종이 조각을 뿌려요'],
+          ['paper', [['confettiBits', 148, 114, 1.3], ['smiley', 246, 166, .9, 'wow'], ['sparkle', 62, 84, .8]], '손에 쥔 색종이를 위로 던지면 조각조각 날려요']
+        ]
+      },
+      {
+        word: 'ornament', pos: 'noun', en: 'A decoration, often used on a Christmas tree.', ko: '장식품, 트리 장식',
+        art: [
+          ['room', [['pine', 168, 150, 2.2, '#3f8a5e'], ['star', 168, 76, .9], ['bauble', 148, 118, .5, '#e8563f'], ['bauble', 186, 134, .55, '#ffd166'], ['bauble', 142, 156, .5, '#8fc9ff'], ['bauble', 172, 170, .5, '#f2a0b8']], '트리에 매다는 장식품이 반짝반짝 빛나요'],
+          ['indoor', [['boxCard', 116, 158, 1.3], ['bauble', 178, 132, .6, '#f2a0b8'], ['bauble', 216, 140, .55, '#8fd4a0'], ['sparkle', 250, 96, .8]], '상자에서 꺼낸 장식품을 나무에 달아요']
+        ]
+      },
+      {
+        word: 'public holiday', pos: 'noun', en: 'A day when most people do not work because of a special event or celebration.', ko: '공휴일',
+        art: [
+          ['paper', [['calendarSheet', 126, 128, 1.7], ['stampMark', 176, 150, .85], ['smiley', 244, 116, 1, 'happy']], '달력에서 동그랗게 표시한 날은 모두가 쉬는 공휴일이에요'],
+          ['city', [['place2', 132, 162, 1.15, 'park'], ['kidJump', 238, 180, 1, '#ffd166'], ['balloon', 58, 92, .9, '#ffb3c7']], '공휴일에는 다들 일을 쉬고 공원에서 신나게 놀아요']
+        ]
+      },
+      {
+        word: 'symbol', pos: 'noun', en: 'Something that stands for or represents something else.', ko: '상징, 기호',
+        art: [
+          ['paper', [['heart', 120, 116, 1.8, '#ff6f6f'], ['arrowRight', 208, 118, .9], ['star', 262, 112, .9]], '하트는 사랑, 별은 소망을 나타내는 상징이에요'],
+          ['meadow', [['birdie', 130, 168, 1.2, 'dove'], ['heart', 232, 96, 1, '#8fc9ff'], ['sparkle', 62, 92, .8]], '비둘기는 평화를 나타내는 상징이에요']
+        ]
+      }
+    ]
+  };
+
+  /* =========================================================================
      The quiz sheet — Jupiter Class, November. Test date 11월 23일.
      ========================================================================= */
   const NOV23_DEF = {
@@ -6728,7 +6932,7 @@
     { id: 'toeic1', label: '토익 베이직', short: '베이직', emoji: '💼', words: [] },
     { id: 'toeic2', label: '토익 600', short: '600', emoji: '🗂️', words: [] }
   ];
-  const PACKS = [buildSciencePack(DEC30_DEF), buildGradePack(NOV26_DEF), buildSciencePack(NOV23_DEF), { id: '261120', label: '261120', short: '261120', emoji: '📸', words: BUILTIN }]
+  const PACKS = [buildGradePack(DEC03_DEF), buildGradePack(DEC07_DEF), buildSciencePack(DEC30_DEF), buildGradePack(NOV26_DEF), buildSciencePack(NOV23_DEF), { id: '261120', label: '261120', short: '261120', emoji: '📸', words: BUILTIN }]
     .concat(MIDDLE_PACK_DEFS.map(buildGradePack))
     .concat(HIGH_PACK_DEFS.map(buildGradePack))
     .concat(TOEIC_STUBS)
@@ -6738,7 +6942,7 @@
 
   /* Two levels on Home: a big category, then the packs inside it. */
   const CATEGORIES = [
-    { id: 'homework', label: '숙제단어', emoji: '📝', packs: ['261130', '261126', '261123', '261120'] },
+    { id: 'homework', label: '숙제단어', emoji: '📝', packs: ['261203', '261207', '261130', '261126', '261123', '261120'] },
     { id: 'elem', label: '초등단어', emoji: '🌱', packs: ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'] },
     { id: 'mid', label: '중등단어', emoji: '📘', packs: ['m1', 'm2', 'm3'] },
     { id: 'high', label: '고등단어', emoji: '🎓', packs: ['h1', 'h2', 'h3'] },
@@ -6892,8 +7096,9 @@
   const K_PACK = 'wg_pack_v1';
   const K_CAT = 'wg_cat_v1';
   const K_DAY = 'wg_day_v1';
-  const DEFAULT_PACK = '261130';
+  const DEFAULT_PACK = '261203';
   const K_PACK_MOVED = 'wg_pack_moved_261130';
+  const K_PACK_MOVED_NEW = 'wg_pack_moved_261203';
 
   /* older devices saved a pack name, not a yymmdd id */
   const LEGACY_PACK = { today: '261120', photo: '261120', nov23: '261123' };
@@ -6929,6 +7134,12 @@
       saved = DEFAULT_PACK;
       store.set(K_PACK, saved);
       store.set(K_PACK_MOVED, true);
+    }
+    /* and a device left on the December default follows the newest list once */
+    if (saved === '261130' && !store.get(K_PACK_MOVED_NEW, false)) {
+      saved = DEFAULT_PACK;
+      store.set(K_PACK, saved);
+      store.set(K_PACK_MOVED_NEW, true);
     }
 
     let savedCat = store.get(K_CAT, '');
@@ -7997,6 +8208,32 @@
     'celebration': ['After the last exam, the class had a small [____] with cake and music.', '행사'],
     'comet': ['Through the telescope we saw a bright [____] with a long tail in the night sky.', '우주'],
     'decoration': ['She put one more [____] on the tree, a little golden star.', '장식'],
+
+    /* 📝 숙제단어 261203 — 7-3 스펠링 */
+    'issue': ['The printer is not working again, so the teacher must fix this [____] before class.', '문제'],
+    'variety': ['The shop sells a [____] of fruit: apples, grapes, melons and oranges.', '종류'],
+    'trustworthy': ['Everyone believes what he says because he is honest and [____].', '성격'],
+    'homemade': ['The bread tastes warm and fresh because Grandma baked [____] bread this morning.', '음식'],
+    'judge': ['Do not [____] the cake by its look before you taste it.', '생각'],
+    'expert': ['A mechanic who has fixed cars for twenty years is an [____] at his job.', '직업'],
+    'participate': ['Every student will [____] in the school sports day next Friday.', '학교'],
+    'courteous': ['He always says hello and holds the door, so everyone says he is [____].', '예절'],
+    'mood': ['She was singing all morning because her [____] was bright and happy.', '기분'],
+    'peninsula': ['Korea is a [____] because water surrounds it on three sides.', '땅'],
+    'generous': ['My uncle is [____] and always shares his sweets with all the children.', '성격'],
+    'dune': ['The wind pushed the sand into a tall [____] beside the beach.', '자연'],
+
+    /* 🪐 숙제단어 261207 — 12월 어휘 */
+    'delighted': ['When the puppy wagged its tail, she was [____] and clapped her hands.', '감정'],
+    'temple': ['The old [____] on the mountain is quiet, and people go there to pray.', '장소'],
+    'heritage': ['Dancing and food passed down for hundreds of years are part of our [____].', '문화'],
+    'unwrap': ['On his birthday he could not wait to [____] the big box.', '행동'],
+    'represent': ['The five rings in that flag [____] five parts of the world.', '의미'],
+    'recognize': ['I did not [____] my old teacher because he had a beard now.', '생각'],
+    'confetti': ['After the race, coloured [____] fell from the sky over the crowd.', '축하'],
+    'ornament': ['She hung one shiny [____] on the tree near the star.', '장식'],
+    'public holiday': ['Schools and shops are closed on this [____], so the whole family rests.', '날짜'],
+    'symbol': ['A red heart is a [____] of love in many places.', '의미'],
 
     /* 📝 261123 — 과학 */
     'volcano': ['In the science book, a big [____] threw red smoke into the sky.', '과학'],
