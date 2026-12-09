@@ -5789,6 +5789,186 @@
   });
 
   /* =========================================================================
+     📝 숙제단어 261210 — 7-3 Spelling List, 시험 12월 10일 (12단어)
+     The words and the English meanings are exactly what the worksheet says.
+     ========================================================================= */
+  const DEC10_DEF = {
+    id: '261210',
+    label: '261210',
+    short: '261210',
+    emoji: '📝',
+    words: [
+      {
+        word: 'discussion', pos: 'noun', en: 'when people talk about something together', ko: '이야기 나누기, 토론',
+        art: [
+          ['room', [['pose', 104, 192, .95, 'stand', '#8fc9ff'], ['pose', 216, 192, .95, 'stand', '#ffd166'], ['bubble', 210, 104, 1.25, '#ffffff'], ['bubble', 104, 108, 1.1, '#ffffff'], ['heart', 160, 74, .7, '#ffb3c7']], '둘이 마주 보고 서로 하고 싶은 말을 주고받아요'],
+          ['paper', [['openbook', 138, 146, 1.5], ['kidStand', 62, 192, .85, '#8fd4a0'], ['kidStand', 258, 192, .85, '#8fc9ff'], ['check', 160, 84, 1.1]], '책을 함께 펴 놓고 어떤 내용인지 서로 이야기해요']
+        ]
+      },
+      {
+        word: 'scurry', pos: 'verb', en: 'to run quickly with small steps', ko: '종종걸음으로 빨리 달리다',
+        art: [
+          ['meadow', [['critter', 96, 194, 1.05, 'squirrel'], ['critter', 156, 198, .8, 'squirrel'], ['critter', 210, 192, .9, 'squirrel'], ['speed', 254, 116, .9], ['arrowRight', 172, 88, 1.1]], '작은 발을 재빠르게 놀리며 쪼르르 달려가요'],
+          ['city', [['kidStand', 116, 190, .95, '#8fc9ff'], ['trafficLight', 242, 148, .95], ['arrowRight', 174, 100, 1], ['speed', 108, 124, .8]], '신호가 바뀌기 전에 작은 걸음으로 서둘러 건너가요']
+        ]
+      },
+      {
+        word: 'motion', pos: 'noun', en: 'movement or the way something moves', ko: '움직임, 운동',
+        art: [
+          ['meadow', [['ride', 116, 190, 1.15, 'bike'], ['arrowRight', 208, 116, 1.2], ['sparkle', 250, 84, .85], ['kidStand', 246, 192, .8, '#ffd166']], '바퀴가 굴러가며 앞으로 나아가요 — 계속 움직이고 있어요'],
+          ['meadow', [['kidStand', 80, 192, .9, '#8fc9ff'], ['ball', 148, 132, .85, '#ff8f8f'], ['arc', 196, 152, 1.25], ['ball', 262, 178, .8, '#ff8f8f'], ['sparkle', 186, 86, .8]], '공이 손을 떠나 허공을 가로질러 날아가요']
+        ]
+      },
+      {
+        word: 'haul', pos: 'verb', en: 'to pull or carry something heavy', ko: '힘겹게 끌다, 나르다',
+        art: [
+          ['city', [['worker', 92, 190, .9, 'driver'], ['worker', 228, 190, .9, 'mailman'], ['crate', 160, 148, 1.15], ['speed', 160, 96, .9]], '무거운 상자를 둘이 함께 힘겹게 나르고 있어요'],
+          ['meadow', [['pose', 92, 192, .95, 'reach', '#8fc9ff'], ['ropeTaut', 158, 148, 1.1], ['ride', 226, 186, 1.1, 'wagon'], ['boxCard', 226, 152, .9]], '수레에 상자를 싣고 밧줄을 당겨 끌고 가요']
+        ]
+      },
+      {
+        word: 'reliable', pos: 'adjective', en: 'being able to be trusted to do or provide what is needed', ko: '믿을 만한, 미더운',
+        art: [
+          ['city', [['ride', 150, 190, 1.2, 'bus'], ['clock', 254, 122, 1.15], ['check', 62, 116, 1.05]], '매일 같은 시각에 정확히 도착하는 버스는 믿을 수 있어요'],
+          ['indoor', [['shieldCheck', 160, 124, 1.5], ['handshake', 104, 190, .95], ['heart', 244, 112, .85, '#ffb3c7']], '도와주겠다고 한 약속을 꼭 지켜 줘요']
+        ]
+      },
+      {
+        word: 'glance', pos: 'verb', en: 'to look at someone or something quickly', ko: '흘낏 보다, 얼핏 보다',
+        art: [
+          ['room', [['kidStand', 104, 192, .95, '#8fc9ff'], ['eyeBig', 214, 112, 1.4], ['clock', 268, 126, 1], ['sparkle', 148, 84, .8]], '고개만 살짝 돌려 아주 잠깐 쳐다봐요'],
+          ['city', [['kidStand', 116, 190, .9, '#ffd166'], ['ride', 224, 186, 1.05, 'taxi2'], ['eyeBig', 156, 112, 1], ['speed', 250, 118, .75]], '지나가는 차를 눈으로 잠깐 좇아 봐요']
+        ]
+      },
+      {
+        word: 'deliver lines', pos: 'verb', en: 'to speak the dialogue of a script in a performance, such as in a play, movie, or speech', ko: '대사를 말하다',
+        art: [
+          ['room', [['kidStand', 118, 192, 1, '#ffb3c7', { arms: 'up' }], ['scroll', 214, 138, 1.15], ['music2', 252, 168, .75, 'mic'], ['sparkle', 74, 86, .8]], '무대에 서서 대본을 보며 또박또박 말해요'],
+          ['indoor', [['kidStand', 142, 192, 1, '#8fc9ff'], ['bubble', 218, 108, 1.1, '#ffffff'], ['scroll', 74, 134, 1.1], ['star', 250, 62, .85]], '연극에서 자기 차례가 되면 외운 대사를 크게 말해요']
+        ]
+      },
+      {
+        word: 'director', pos: 'noun', en: 'a person in charge of making a movie or TV show', ko: '감독',
+        art: [
+          ['indoor', [['pose', 110, 192, 1.05, 'point', '#c9a66b'], ['megaphone', 208, 116, 1.3], ['board', 108, 82, 1], ['clipboard', 254, 178, 1]], '확성기를 들고 배우들에게 어디로 움직이라고 알려 줘요'],
+          ['room', [['kidStand', 88, 192, .9, '#8fc9ff'], ['kidStand', 158, 192, .9, '#ffd166'], ['pose', 238, 192, .95, 'wave', '#8a6642'], ['star', 160, 66, .9]], '영화를 만들 때 모든 장면을 지시하는 사람이에요']
+        ]
+      },
+      {
+        word: 'crumb', pos: 'noun', en: 'a very tiny piece broken from bread, cake, or a cookie', ko: '부스러기, 빵가루',
+        art: [
+          ['indoor', [['table', 158, 180, 1.45], ['food2', 144, 146, 1.15, 'bread'], ['swatch', 198, 164, .3, '#e8c887'], ['swatch', 178, 167, .26, '#d9b877'], ['swatch', 216, 160, .24, '#e8c887'], ['magnifier', 250, 108, .95]], '빵에서 아주 작게 떨어진 조각이 식탁 위에 흩어졌어요'],
+          ['meadow', [['birdie', 136, 192, 1, 'dove'], ['swatch', 178, 198, .3, '#e8c887'], ['swatch', 108, 200, .26, '#d9b877'], ['food2', 240, 190, 1.05, 'bread']], '새가 빵에서 떨어진 작은 조각을 쪼아 먹어요']
+        ]
+      },
+      {
+        word: 'cue', pos: 'verb', en: 'to give a signal to begin a speech or action', ko: '신호를 주다, 시작 신호를 보내다',
+        art: [
+          ['room', [['pose', 150, 192, 1.05, 'point', '#8fc9ff'], ['flag', 240, 130, 1.15, '#ff8f8f'], ['kidStand', 70, 192, .9, '#ffd166'], ['bubble', 176, 92, .9, '#ffffff']], '손짓과 깃발로 이제 시작하라고 알려 줘요'],
+          ['indoor', [['bell', 152, 138, 1.3], ['kidStand', 86, 192, .9, '#8fd4a0'], ['kidStand', 224, 192, .9, '#8fc9ff'], ['sparkle', 160, 74, .85]], '종을 울려 다음 차례를 시작하라는 신호를 보내요']
+        ]
+      },
+      {
+        word: 'overdue', pos: 'adjective', en: 'late of past the due date', ko: '기한이 지난, 연체된',
+        art: [
+          ['paper', [['calendarSheet', 128, 132, 1.6], ['crossMark', 208, 116, 1.1], ['clock', 258, 178, 1.05]], '약속한 날짜가 이미 지나 버렸어요'],
+          ['city', [['place2', 126, 190, 1.15, 'library'], ['openbook', 214, 142, 1.15], ['clock', 256, 112, 1.1], ['stink', 92, 108, .8]], '도서관 책을 돌려줄 날이 지나 버렸어요']
+        ]
+      },
+      {
+        word: 'mistreat', pos: 'verb', en: 'to be mean or unkind to someone', ko: '함부로 대하다, 괴롭히다',
+        art: [
+          ['meadow', [['kidCross', 106, 192, .95, '#c9a6e8'], ['dog', 208, 190, 1], ['stink', 160, 108, 1, '#e8a0a0'], ['crossMark', 256, 108, 1]], '동물에게 소리치고 함부로 대하면 마음이 아파요'],
+          ['indoor', [['kidStand', 110, 192, .95, '#8fc9ff'], ['smiley', 214, 122, 1.35, 'sad'], ['stink', 158, 94, .85, '#e8a0a0'], ['crossMark', 256, 158, 1]], '친구에게 못되게 굴면 친구가 슬퍼해요']
+        ]
+      }
+    ]
+  };
+
+  /* =========================================================================
+     🪐 숙제단어 261214 — Jupiter Class, December theme. 시험 12월 14일 (10단어)
+     The words and the English meanings are exactly what the worksheet says.
+     ========================================================================= */
+  const DEC14_DEF = {
+    id: '261214',
+    label: '261214',
+    short: '261214',
+    emoji: '🪐',
+    words: [
+      {
+        word: 'wintery', pos: 'adjective', en: 'cold and stormy', ko: '겨울 같은, 눈보라 치는',
+        art: [
+          ['sky', [['snowcloud', 118, 86, 1.3], ['snowflake', 206, 124, 1], ['snowflake', 250, 170, .9], ['wind', 62, 108, 1.05], ['pine', 262, 196, 1, '#8fc4a8']], '찬 바람에 눈발이 휘날리는 몹시 추운 날이에요'],
+          ['city', [['snowman', 136, 190, 1.15], ['wind', 232, 116, 1.1], ['snowcloud', 104, 66, 1.05], ['snowflake', 250, 88, .8]], '눈이 쌓이고 바람이 세차게 모는 날이에요']
+        ]
+      },
+      {
+        word: 'pristine', pos: 'adjective', en: 'untouched and pure (freshly fallen snow)', ko: '아주 깨끗한, 티 없이 맑은',
+        art: [
+          ['meadow', [['snowman', 190, 192, 1.15], ['pine', 84, 192, 1.1, '#8fc4a8'], ['sparkle', 148, 112, .95], ['snowflake', 246, 92, .8]], '새로 내린 눈 위에 아무 발자국도 없이 깨끗해요'],
+          ['paper', [['snowflake', 140, 124, 1.6], ['sparkle', 214, 96, .9, '#8fc9ff'], ['heart', 82, 112, .9, '#bfe3ff'], ['cloud', 252, 62, .7]], '한 번도 손대지 않은 눈처럼 맑고 곱다']
+        ]
+      },
+      {
+        word: 'tranquil', pos: 'adjective', en: 'free from disturbance; calm', ko: '고요한, 평온한',
+        art: [
+          ['water', [['ride', 118, 176, 1.2, 'sailboat'], ['birdie', 238, 138, 1, 'dove'], ['waves', 160, 196, 1, '#cfeaf7'], ['sun', 272, 28, .9]], '잔잔한 물 위에 배가 조용히 떠 있어요'],
+          ['meadow', [['kidSit', 132, 192, .95, '#8fc9ff'], ['tree', 236, 190, 1.2], ['butterfly', 196, 118, .9], ['cloud', 84, 64, .8]], '나무 그늘에 앉아 조용하고 평화로운 시간을 보내요']
+        ]
+      },
+      {
+        word: 'rejoicing', pos: 'adjective', en: 'expressing great joy and delight', ko: '크게 기뻐하는, 환호하는',
+        art: [
+          ['room', [['kidJump', 118, 190, 1.05, '#ffd166'], ['kidJump', 206, 186, 1, '#f2a0b8'], ['confettiBits', 160, 88, 1.25], ['balloon', 58, 108, .95, '#8fc9ff']], '너무 기뻐서 팔을 벌리고 폴짝폴짝 뛰어요'],
+          ['meadow', [['pose', 128, 192, 1.05, 'up', '#8fd4a0'], ['pose', 208, 192, 1.05, 'up', '#ffd166'], ['star', 160, 62, 1.05], ['sparkle', 246, 96, .9]], '좋은 일이 생겨 둘이 마주 보고 팔을 번쩍 들었어요']
+        ]
+      },
+      {
+        word: 'commemorating', pos: 'verb', en: 'marking or celebrating an event', ko: '기념하는',
+        art: [
+          ['paper', [['calendarSheet', 120, 130, 1.55], ['stampMark', 182, 152, .9], ['photo', 246, 114, 1.05], ['heart', 78, 88, .8, '#ffb3c7']], '달력에 동그라미를 하고 그날을 잊지 않도록 표시해요'],
+          ['meadow', [['medal', 138, 136, 1.35], ['trophy', 216, 156, 1.1], ['flag', 84, 136, 1.05, '#ffd166'], ['sparkle', 258, 86, .8]], '잊지 말아야 할 날을 위해 함께 자리를 마련했어요']
+        ]
+      },
+      {
+        word: 'assembling', pos: 'verb', en: 'gathering together for a celebration', ko: '모이는, 함께 모으는',
+        art: [
+          ['city', [['place2', 92, 192, 1.05, 'park'], ['kidStand', 168, 192, .85, '#8fc9ff'], ['kidStand', 208, 192, .85, '#ffd166'], ['kidStand', 248, 192, .85, '#f2a0b8'], ['balloon', 62, 108, .9, '#ff8f8f']], '한 명, 두 명씩 공원에 사람들이 모여들어요'],
+          ['room', [['table', 160, 180, 1.3], ['kidStand', 82, 192, .85, '#8fd4a0'], ['kidStand', 238, 192, .85, '#8fc9ff'], ['cake', 160, 134, 1], ['balloon', 276, 92, .8, '#ffd166']], '다 같이 앉으려고 식탁으로 하나둘 모여요']
+        ]
+      },
+      {
+        word: 'revelry', pos: 'noun', en: 'lively and noisy', ko: '떠들썩한 잔치, 흥청망청',
+        art: [
+          ['room', [['music2', 136, 148, 1.15, 'trumpet'], ['music2', 206, 152, 1.1, 'drum'], ['kidJump', 88, 192, .9, '#ffd166'], ['confettiBits', 168, 84, 1.05]], '악기를 불고 북을 치며 시끌벅적하게 놀아요'],
+          ['night', [['kidJump', 118, 190, 1, '#f2a0b8'], ['balloon', 212, 100, .95, '#8fc9ff'], ['confettiBits', 160, 76, 1.1], ['sparkle', 60, 92, .9]], '밤늦게까지 노래하고 떠들며 즐거운 시간을 보내요']
+        ]
+      },
+      {
+        word: 'feasting', pos: 'noun', en: 'eating a large meal', ko: '잔치 음식 먹기, 푸짐하게 먹기',
+        art: [
+          ['indoor', [['table', 160, 184, 1.45], ['food2', 108, 140, 1.05, 'chickenleg'], ['food2', 160, 136, 1, 'pizza'], ['food2', 212, 140, 1, 'cake2']], '식탁 가득 음식을 차려 놓고 배불리 먹어요'],
+          ['room', [['kidStand', 90, 192, .85, '#8fc9ff'], ['kidStand', 230, 192, .85, '#ffd166'], ['food2', 160, 148, 1.3, 'soup'], ['plate', 160, 186, 1.05]], '큰 그릇에 담긴 음식을 다 같이 나눠 먹어요']
+        ]
+      },
+      {
+        word: 'tinsel', pos: 'noun', en: 'sparkling decorative material', ko: '반짝이 장식, 트리 장식 가닥',
+        art: [
+          ['room', [['pine', 160, 150, 2, '#3f8a5e'], ['bauble', 142, 152, .6, '#e8563f'], ['bauble', 180, 162, .6, '#ffd166'], ['bauble', 160, 128, .55, '#8fc9ff'], ['sparkle', 116, 122, .9], ['sparkle', 206, 140, .85], ['sparkle', 158, 196, .7], ['star', 160, 88, .8]], '나무에 반짝이는 가닥과 공을 매달아 꾸몄어요'],
+          ['indoor', [['boxCard', 130, 178, 1.35], ['bauble', 190, 128, .55, '#e8563f'], ['bauble', 228, 142, .5, '#8fc9ff'], ['tool2', 96, 134, 1, 'ribbon'], ['sparkle', 258, 96, .9], ['sparkle', 164, 82, .8]], '상자에서 반짝이는 장식 가닥을 꺼내요']
+        ]
+      },
+      {
+        word: 'whimsical', pos: 'adjective', en: 'playful and fancy', ko: '엉뚱하고 재미있는, 기발한',
+        art: [
+          ['sky', [['balloon', 96, 108, 1.15, '#ff8f8f'], ['sportkit', 208, 122, 1.15, 'kite'], ['cloud', 150, 58, .9], ['sparkle', 262, 82, .85]], '하늘에 연을 띄우고 풍선을 매달아 신나게 놀아요'],
+          ['meadow', [['tree', 96, 190, 1.1], ['flower', 160, 196, '#ff8f8f'], ['butterfly', 214, 126, 1], ['balloon', 256, 96, .9, '#8fc9ff'], ['sparkle', 76, 88, .85]], '나무에 풍선을 매달고 나비와 노는 엉뚱한 상상이에요']
+        ]
+      }
+    ]
+  };
+
+  /* =========================================================================
      📝 숙제단어 261203 — 7-3 Spelling List, 시험 12월 3일 (12단어)
      The words and the English meanings are exactly what the worksheet says.
      ========================================================================= */
@@ -6932,7 +7112,7 @@
     { id: 'toeic1', label: '토익 베이직', short: '베이직', emoji: '💼', words: [] },
     { id: 'toeic2', label: '토익 600', short: '600', emoji: '🗂️', words: [] }
   ];
-  const PACKS = [buildGradePack(DEC03_DEF), buildGradePack(DEC07_DEF), buildSciencePack(DEC30_DEF), buildGradePack(NOV26_DEF), buildSciencePack(NOV23_DEF), { id: '261120', label: '261120', short: '261120', emoji: '📸', words: BUILTIN }]
+  const PACKS = [buildGradePack(DEC10_DEF), buildGradePack(DEC14_DEF), buildGradePack(DEC03_DEF), buildGradePack(DEC07_DEF), buildSciencePack(DEC30_DEF), buildGradePack(NOV26_DEF), buildSciencePack(NOV23_DEF), { id: '261120', label: '261120', short: '261120', emoji: '📸', words: BUILTIN }]
     .concat(MIDDLE_PACK_DEFS.map(buildGradePack))
     .concat(HIGH_PACK_DEFS.map(buildGradePack))
     .concat(TOEIC_STUBS)
@@ -6942,7 +7122,7 @@
 
   /* Two levels on Home: a big category, then the packs inside it. */
   const CATEGORIES = [
-    { id: 'homework', label: '숙제단어', emoji: '📝', packs: ['261203', '261207', '261130', '261126', '261123', '261120'] },
+    { id: 'homework', label: '숙제단어', emoji: '📝', packs: ['261210', '261214', '261203', '261207', '261130', '261126', '261123', '261120'] },
     { id: 'elem', label: '초등단어', emoji: '🌱', packs: ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'] },
     { id: 'mid', label: '중등단어', emoji: '📘', packs: ['m1', 'm2', 'm3'] },
     { id: 'high', label: '고등단어', emoji: '🎓', packs: ['h1', 'h2', 'h3'] },
@@ -7096,9 +7276,10 @@
   const K_PACK = 'wg_pack_v1';
   const K_CAT = 'wg_cat_v1';
   const K_DAY = 'wg_day_v1';
-  const DEFAULT_PACK = '261203';
+  const DEFAULT_PACK = '261210';
   const K_PACK_MOVED = 'wg_pack_moved_261130';
   const K_PACK_MOVED_NEW = 'wg_pack_moved_261203';
+  const K_PACK_MOVED_261210 = 'wg_pack_moved_261210';
 
   /* older devices saved a pack name, not a yymmdd id */
   const LEGACY_PACK = { today: '261120', photo: '261120', nov23: '261123' };
@@ -7140,6 +7321,12 @@
       saved = DEFAULT_PACK;
       store.set(K_PACK, saved);
       store.set(K_PACK_MOVED_NEW, true);
+    }
+    /* the same one time move for a device still on the December 3rd default */
+    if (saved === '261203' && !store.get(K_PACK_MOVED_261210, false)) {
+      saved = DEFAULT_PACK;
+      store.set(K_PACK, saved);
+      store.set(K_PACK_MOVED_261210, true);
     }
 
     let savedCat = store.get(K_CAT, '');
@@ -8234,6 +8421,32 @@
     'ornament': ['She hung one shiny [____] on the tree near the star.', '장식'],
     'public holiday': ['Schools and shops are closed on this [____], so the whole family rests.', '날짜'],
     'symbol': ['A red heart is a [____] of love in many places.', '의미'],
+
+    /* 📝 숙제단어 261210 — 7-3 스펠링 */
+    'discussion': ['Our class had a long [____] about which book to read next.', '이야기'],
+    'scurry': ['When the cat came near, the little mouse began to [____] under the sofa.', '움직임'],
+    'motion': ['The swing went back and forth, and we watched its [____] for a while.', '움직임'],
+    'haul': ['Two strong men had to [____] the heavy box up the stairs.', '행동'],
+    'reliable': ['Our school bus is never late, so everyone says it is [____].', '성격'],
+    'glance': ['He was late, so he only [____] at the clock and ran out of the door.', '행동'],
+    'deliver lines': ['In the school play she had to [____] in a loud, clear voice.', '연극'],
+    'director': ['The [____] told the actors where to stand and when to begin.', '직업'],
+    'crumb': ['He ate the cookie and left one small [____] on the white plate.', '음식'],
+    'cue': ['The teacher raised her hand to [____] the class to start singing.', '신호'],
+    'overdue': ['His library book was two weeks [____], so he had to pay a fine.', '날짜'],
+    'mistreat': ['We must never [____] a pet, because it cannot tell us how it feels.', '생활'],
+
+    /* 🪐 숙제단어 261214 — 12월 테마 */
+    'wintery': ['Dark clouds and a cold wind made the morning feel [____].', '날씨'],
+    'pristine': ['No one had walked on the [____] snow in the garden yet.', '겨울'],
+    'tranquil': ['The lake was [____] in the early morning, without a single wave.', '자연'],
+    'rejoicing': ['The whole team was [____] after they won the final game.', '감정'],
+    'commemorating': ['The town is [____] the day it was built a hundred years ago.', '행사'],
+    'assembling': ['The children are [____] in the hall for the winter concert.', '모임'],
+    'revelry': ['The sound of music and [____] came from the party next door.', '축하'],
+    'feasting': ['The hall was full of music, laughter and [____] on the holiday night.', '음식'],
+    'tinsel': ['She wrapped shiny [____] around the tree to make it sparkle.', '장식'],
+    'whimsical': ['His story about a flying cat and a talking moon was funny and [____].', '이야기'],
 
     /* 📝 261123 — 과학 */
     'volcano': ['In the science book, a big [____] threw red smoke into the sky.', '과학'],
