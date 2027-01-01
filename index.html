@@ -626,6 +626,8 @@
     min-width:25px;height:34px;border-bottom:3px solid #b9c9d8;display:flex;align-items:center;
     justify-content:center;font-size:20px;font-weight:900;color:#2f7a52;padding:0 2px;
   }
+  .hang-blanks.long{gap:3px}
+  .hang-blanks.long .b{min-width:21px}
   .hang-blanks .b.space{border:0;min-width:8px;width:8px}
   .hang-blanks .b.dash{border-bottom:0;color:#93a0b1}
   .hang-blanks .b.done{color:#2f7a52}
@@ -5969,6 +5971,236 @@
   };
 
   /* =========================================================================
+     Parts the January media homework list needed and the kit did not have:
+     a television set showing news or a commercial, a newspaper, a magazine,
+     a browser page, a network of connected computers, a billboard, an ad
+     flyer, a reporter's microphone, a phone feed, a flame and a game pad.
+     ========================================================================= */
+  Object.assign(G, {
+    tvSet: (x, y, s, kind) => {
+      const k = kind || 'media';
+      const pic = k === 'news'
+        ? ekRect(-34, 0, 68, 10, 2, '#8fb8d8')
+          + ekRect(-34, 5, 68, 5, 0, '#e8563f')
+          + ekRect(-34, 0, 68, 1.6, 0, '#ffffff', ' opacity=".5"')
+          + ekCir(0, -8, 7, '#f7c9a3')
+          + '<path d="M-7 -9 a7 7 0 0 1 14 0 q-7 -4 -14 0 Z" fill="#4a3728"/>'
+          + ekCir(-2.4, -8, 1.2, '#4a3728') + ekCir(2.4, -8, 1.2, '#4a3728')
+          + '<path d="M-2.6 -5 q2.6 2.4 5.2 0" fill="none" stroke="#4a3728" stroke-width="1.2" stroke-linecap="round"/>'
+          + ekRect(-13, -2, 26, 10, 5, '#5a7fc0')
+          + ekRect(18, -15, 12, 9, 1.5, '#ffffff', ' opacity=".85"')
+          + '<path d="M20 -12 h8 M20 -9 h5" stroke="#5a7fc0" stroke-width="1.6" stroke-linecap="round"/>'
+        : k === 'ad'
+        ? '<path d="M0 -21 l4 8 l9 1 l-6 6 l2 9 l-9 -5 l-9 5 l2 -9 l-6 -6 l9 -1 Z" fill="#ffd166"/>'
+          + ekRect(-5, -15, 10, 22, 3, '#ff8f8f')
+          + ekRect(-6, -19, 12, 5, 2, '#e8563f')
+          + ekRect(-2.5, -10, 5, 10, 1.5, '#ffffff', ' opacity=".7"')
+          + '<path d="M-25 -13 l-4 -4 M25 -13 l4 -4 M-28 4 l-4 2 M28 4 l4 2" fill="none" stroke="#ffb703" stroke-width="2.6" stroke-linecap="round"/>'
+          + ekCir(-23, -3, 2.2, '#ffd166') + ekCir(23, -3, 2.2, '#ffd166')
+        : ekCir(12, -14, 4.5, '#ffe27a')
+          + '<path d="M-34 10 L-13 -8 L-1 5 L9 -3 L34 10 Z" fill="#8fd4a0"/>'
+          + '<path d="M-34 10 L-19 1 L-6 10 Z" fill="#7fc48f"/>';
+      return gWrap(x, y, s,
+        ekRect(-42, -30, 84, 48, 7, '#4a5568')
+        + ekRect(-36, -24, 72, 36, 4, '#dff0fb')
+        + pic
+        + ekRect(-7, 18, 14, 6, 2, '#4a5568')
+        + ekRect(-22, 24, 44, 5, 2.5, '#4a5568'));
+    },
+    newspaper: (x, y, s, rot) => gWrap(x, y, s,
+      '<rect x="-30" y="-22" width="60" height="44" rx="3" fill="#fdfcf6" stroke="#c9d6e2" stroke-width="2.4"/>'
+      + '<rect x="-30" y="-22" width="60" height="11" rx="3" fill="#e8eef4"/>'
+      + '<path d="M-24 -17 h28" stroke="#4a5568" stroke-width="4" stroke-linecap="round"/>'
+      + '<rect x="-25" y="-7" width="24" height="19" rx="2" fill="#bfe3ff"/>'
+      + '<path d="M-25 12 l8 -10 l6 7 l4 -4 l7 7 Z" fill="#8fd4a0"/>'
+      + '<path d="M4 -6 h20 M4 0 h20 M4 6 h14 M-25 17 h22 M-25 21 h18" stroke="#c3d2df" stroke-width="2.4" stroke-linecap="round"/>', rot),
+    magazine: (x, y, s, c, rot) => gWrap(x, y, s,
+      '<rect x="-24" y="-30" width="48" height="60" rx="4" fill="' + (c || '#ffb3c7') + '" stroke="#e08aa4" stroke-width="2.4"/>'
+      + '<rect x="-19" y="-25" width="38" height="30" rx="2" fill="#dff0fb"/>'
+      + '<circle cx="-7" cy="-14" r="5" fill="#ffe27a"/>'
+      + '<path d="M-19 5 l12 -12 l9 9 l5 -4 l11 7 Z" fill="#8fd4a0"/>'
+      + '<path d="M-18 14 h36 M-18 21 h24" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round"/>', rot),
+    browserPage: (x, y, s, kind) => {
+      const k = kind || 'home';
+      const body = k === 'click'
+        ? '<path d="M-36 -14 h26 M-36 -6 h20" stroke="#c3d2df" stroke-width="2.8" stroke-linecap="round"/>'
+          + '<rect x="-36" y="2" width="40" height="13" rx="6.5" fill="#ffd166" stroke="#e8b840" stroke-width="1.6"/>'
+          + '<path d="M-28 8.5 h20" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>'
+          + '<path d="M-36 23 h24" stroke="#c3d2df" stroke-width="2.6" stroke-linecap="round"/>'
+          + '<path d="M4 8 l13 4.6 l-5.4 2.2 l-2.4 5.6 Z" fill="#4a5568" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>'
+          + '<path d="M14 20 q8 2 12 -3" fill="none" stroke="#8fc9ff" stroke-width="2.4" stroke-linecap="round"/>'
+          + ekCir(26, -16, 6, '#8fc9ff', ' opacity=".8"')
+        : '<rect x="-37" y="-15" width="36" height="26" rx="3" fill="#bfe3ff"/>'
+          + ekCir(-26, -8, 3.6, '#ffe27a')
+          + '<path d="M-37 11 l10 -11 l8 8 l5 -4 l10 7 Z" fill="#8fd4a0"/>'
+          + '<path d="M5 -12 h30 M5 -5 h24 M5 2 h28" stroke="#c3d2df" stroke-width="2.8" stroke-linecap="round"/>'
+          + '<rect x="-37" y="17" width="26" height="9" rx="4.5" fill="#8fc9ff"/>'
+          + '<path d="M-30 21.5 h12" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>'
+          + '<path d="M-4 17 h30 M-4 24 h20" stroke="#c3d2df" stroke-width="2.6" stroke-linecap="round"/>';
+      return gWrap(x, y, s,
+        ekRect(-46, -32, 92, 68, 6, '#ffffff', ' stroke="#c9d6e2" stroke-width="2.4"')
+        + '<path d="M-46 -20 h92" stroke="#dbe6f0" stroke-width="2.4"/>'
+        + ekCir(-38, -26, 2.2, '#ff8f8f') + ekCir(-31, -26, 2.2, '#ffd166') + ekCir(-24, -26, 2.2, '#8fd4a0')
+        + ekRect(-16, -30.5, 52, 9, 4.5, '#eef4f9', ' stroke="#c9d6e2" stroke-width="1.6"')
+        + ekCir(-10, -26, 2.4, '#7fb2e5')
+        + '<path d="M-4 -26 h30" stroke="#c9d6e2" stroke-width="2.4" stroke-linecap="round"/>'
+        + body);
+    },
+    netNode: (x, y, c) => gWrap(x, y, 1,
+      '<rect x="-15" y="-12" width="30" height="20" rx="4" fill="#ffffff" stroke="#9fb8cf" stroke-width="2.4"/>'
+      + '<rect x="-10" y="-8" width="20" height="12" rx="2" fill="' + (c || '#bfe3ff') + '"/>'
+      + '<rect x="-6" y="8" width="12" height="4" rx="1.5" fill="#9fb8cf"/>'),
+    netWeb: (x, y, s) => gWrap(x, y, s,
+      '<path d="M-96 -54 L-10 -16 M96 -58 L10 -16 M-100 52 L-10 16 M102 56 L10 16" fill="none" stroke="#7fb2e5" stroke-width="3.4" stroke-dasharray="7 7" stroke-linecap="round"/>'
+      + '<path d="M-96 -68 Q0 -98 96 -72" fill="none" stroke="#b9cfe6" stroke-width="2.6" stroke-dasharray="3 8" stroke-linecap="round"/>'
+      + '<path d="M-100 66 Q0 96 102 70" fill="none" stroke="#b9cfe6" stroke-width="2.6" stroke-dasharray="3 8" stroke-linecap="round"/>'
+      + earth(0, 0, 28)
+      + G.netNode(-96, -54, '#8fc9ff') + G.netNode(96, -58, '#ffd166')
+      + G.netNode(-100, 52, '#8fd4a0') + G.netNode(102, 56, '#ffb3c7')
+      + ekCir(-46, -70, 3, '#7fb2e5') + ekCir(48, 70, 3, '#7fb2e5')),
+    netLink: (x, y, s) => gWrap(x, y, s,
+      '<path d="M-56 8 Q0 -22 56 8" fill="none" stroke="#7fb2e5" stroke-width="3.4" stroke-dasharray="7 7" stroke-linecap="round"/>'
+      + '<path d="M-44 -8 Q0 -34 44 -8" fill="none" stroke="#b9cfe6" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round"/>'
+      + ekCir(-30, -22, 4, '#ffd166') + ekCir(0, -26, 4, '#ffd166') + ekCir(30, -22, 4, '#ffd166')),
+    billboard: (x, y, s) => gWrap(x, y, s,
+      ekRect(-48, 34, 9, 38, 3, '#b9a48c') + ekRect(39, 34, 9, 38, 3, '#b9a48c')
+      + ekRect(-66, -50, 132, 88, 6, '#c9a06b')
+      + ekRect(-60, -44, 120, 76, 4, '#ffffff')
+      + ekRect(-54, -38, 52, 42, 3, '#bfe3ff')
+      + ekCir(-28, -24, 6, '#ffe27a')
+      + '<path d="M-54 4 l16 -18 l12 12 l8 -7 l16 13 Z" fill="#8fd4a0"/>'
+      + '<path d="M6 -32 h42 M6 -22 h34 M6 -12 h40" stroke="#c3d2df" stroke-width="4" stroke-linecap="round"/>'
+      + ekRect(6, -2, 36, 14, 7, '#ff8f8f')
+      + '<path d="M14 5 h20" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>'
+      + '<path d="M-50 26 h92" stroke="#c9d6e2" stroke-width="3" stroke-linecap="round"/>'
+      + ekCir(50, 16, 12, '#ffd166')
+      + '<path d="M44 16 l4 4 l8 -9" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'),
+    adFlyer: (x, y, s, c, rot) => gWrap(x, y, s,
+      '<rect x="-22" y="-30" width="44" height="60" rx="3" fill="#ffffff" stroke="#c9d6e2" stroke-width="2.4"/>'
+      + '<path d="M0 -25 l5 9 l10 1 l-7 7 l2 10 l-10 -5 l-10 5 l2 -10 l-7 -7 l10 -1 Z" fill="' + (c || '#ff8f8f') + '"/>'
+      + ekRect(-14, -6, 28, 18, 3, '#bfe3ff')
+      + '<path d="M-14 12 l8 -9 l5 6 l4 -4 l8 7 Z" fill="#8fd4a0"/>'
+      + '<path d="M-14 20 h28 M-14 25 h18" stroke="#c3d2df" stroke-width="2.6" stroke-linecap="round"/>', rot),
+    reportMic: (x, y, s) => gWrap(x, y, s,
+      ekRect(-9, -2, 18, 30, 5, '#3c3c56')
+      + ekEll(0, -14, 12, 15, '#8fa6bb')
+      + '<path d="M-7 -22 v10 M0 -25 v14 M7 -22 v10" fill="none" stroke="#c9d6e2" stroke-width="2" stroke-linecap="round"/>'
+      + ekRect(-13, 2, 26, 12, 4, '#e8563f')
+      + ekCir(0, 8, 3.6, '#ffffff') + ekCir(0, 8, 1.8, '#e8563f')),
+    socialPhone: (x, y, s, kind) => {
+      const hot = kind === 'hot';
+      const screen = ekRect(-21, -36, 42, 70, 4, '#ffffff')
+        + (hot
+          ? ekRect(-16, -31, 32, 26, 3, '#ffe0d6')
+            + '<path d="M0 -29 q7 7 7 13 q0 8 -7 8 q-7 0 -7 -8 q0 -6 7 -13 Z" fill="#f26d6d"/>'
+            + '<path d="M0 -22 q3 3 3 6 q0 4 -3 4 q-3 0 -3 -4 q0 -3 3 -6 Z" fill="#ffd166"/>'
+          : ekRect(-16, -31, 32, 26, 3, '#bfe3ff')
+            + ekCir(-8, -22, 3.4, '#ffe27a')
+            + '<path d="M-16 -9 l10 -12 l8 8 l4 -4 l10 8 Z" fill="#8fd4a0"/>')
+        + '<path d="M-14 -1 h28 M-14 6 h22" stroke="#c3d2df" stroke-width="2.8" stroke-linecap="round"/>'
+        + '<path d="M-12 20 c-5 -6 -12 -1 -7 5 l7 6 l7 -6 c5 -6 -2 -11 -7 -5 Z" fill="' + (hot ? '#f26d6d' : '#ff8f8f') + '"/>'
+        + '<path d="M1 24 h13" stroke="#c3d2df" stroke-width="2.8" stroke-linecap="round"/>'
+        + (hot ? '<path d="M15 16 v-12 M11 8 l4 -4 l4 4" fill="none" stroke="#e8563f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' : '');
+      return gWrap(x, y, s,
+        ekRect(-27, -43, 54, 86, 9, '#4a5568')
+        + ekRect(-22, -37, 44, 72, 4, '#ffffff')
+        + screen
+        + ekCir(0, 38, 2.2, '#8fa6bb'));
+    },
+    flame: (x, y, s) => gWrap(x, y, s,
+      '<path d="M0 -22 q12 12 12 22 q0 12 -12 12 q-12 0 -12 -12 q0 -8 6 -14 q2 6 6 6 q0 -8 0 -14 Z" fill="#ff8f3f"/>'
+      + '<path d="M0 -6 q6 6 6 12 q0 8 -6 8 q-6 0 -6 -8 q0 -5 6 -12 Z" fill="#ffd166"/>'),
+    gamePad: (x, y, s) => gWrap(x, y, s,
+      ekRect(-26, -14, 52, 26, 12, '#5a6f93')
+      + ekRect(-18, -6, 12, 4, 2, '#dff0fb') + ekRect(-14, -10, 4, 12, 2, '#dff0fb')
+      + ekCir(12, -6, 3.2, '#ff8f8f') + ekCir(18, 0, 3.2, '#ffd166') + ekCir(12, 4, 3.2, '#8fd4a0') + ekCir(6, 0, 3.2, '#8fc9ff'))
+  });
+
+  /* =========================================================================
+     🪐 숙제단어 270104 — Jupiter Class, January - Theme Vocabulary Quiz.
+     시험 2027년 1월 4일 (10단어). The words and the English meanings are
+     exactly what the notice says.
+     ========================================================================= */
+  const JAN04_DEF = {
+    id: '270104',
+    label: '270104',
+    short: '270104',
+    emoji: '🪐',
+    words: [
+      {
+        word: 'Media', pos: 'noun', en: 'A kind of communication; TV, Newspapers, Magazines', ko: '매체, 미디어',
+        art: [
+          ['indoor', [['tvSet', 80, 124, 1.05, 'media'], ['newspaper', 170, 122, 1.2], ['magazine', 252, 120, 1.2, '#ffb3c7']], '텔레비전, 신문, 잡지처럼 많은 사람에게 소식을 전하는 방법이에요'],
+          ['room', [['worker', 78, 192, 1, 'adult'], ['newspaper', 78, 138, .95], ['kidStand', 150, 192, .9, '#8fc9ff'], ['tvSet', 246, 136, 1.1, 'media'], ['sparkle', 196, 80, .8]], '아빠는 신문을 읽고 아이는 텔레비전을 봐요 — 모두에게 알리는 방법이에요']
+        ]
+      },
+      {
+        word: 'News', pos: 'noun', en: 'Information on recent and upcoming events', ko: '뉴스, 소식',
+        art: [
+          ['city', [['pose', 92, 192, 1, 'hold', '#8fc9ff'], ['newspaper', 92, 134, 1.05], ['calendarSheet', 210, 108, 1.2], ['clock', 268, 70, .95], ['sparkle', 132, 74, .8]], '오늘 일어난 일과 앞으로 있을 일을 알려 주는 새 소식이에요'],
+          ['indoor', [['tvSet', 122, 120, 1.6, 'news'], ['kidSit', 244, 192, .95, '#ffd166'], ['clock', 272, 68, .9], ['sparkle', 64, 78, .8]], '텔레비전 뉴스에서 오늘의 소식을 알려 줘요']
+        ]
+      },
+      {
+        word: 'Computer', pos: 'noun', en: 'An electronic device people use for work and play', ko: '컴퓨터',
+        art: [
+          ['room', [['kidSit', 128, 192, .95, '#8fc9ff'], ['desk', 160, 168, 1.5], ['furni', 204, 120, 1.3, 'computer'], ['openbook', 84, 134, .62], ['pencil', 248, 126, .85, '#f2a93b', 20], ['clock', 270, 76, .8]], '컴퓨터로 숙제를 하고 글을 써요 — 일할 때 쓰는 전자 기기예요'],
+          ['room', [['desk', 160, 152, 1.25], ['laptop', 160, 132, 1.15], ['kidStand', 84, 192, .9, '#ffd166'], ['gamePad', 244, 176, 1.15], ['star', 120, 72, .9], ['sparkle', 232, 86, .8]], '숙제를 마치면 컴퓨터로 게임도 하며 놀아요']
+        ]
+      },
+      {
+        word: 'Website', pos: 'noun', en: 'A page on the World Wide Web', ko: '웹사이트, 누리집',
+        art: [
+          ['room', [['browserPage', 160, 126, 1.5, 'home'], ['earth', 272, 84, 20], ['sparkle', 56, 78, .8]], '인터넷 주소를 눌러 열면 나오는 한 장의 페이지예요'],
+          ['paper', [['browserPage', 108, 124, 1.15, 'click'], ['arrowRight', 200, 122, .95], ['browserPage', 262, 124, .62, 'home'], ['sparkle', 224, 76, .8]], '화면 속 글자를 누르면 다른 웹페이지로 이어져요']
+        ]
+      },
+      {
+        word: 'Internet', pos: 'noun', en: 'A network connecting website users and owners', ko: '인터넷',
+        art: [
+          ['sky', [['netWeb', 160, 122, 1.02], ['sparkle', 64, 34, .7], ['sparkle', 264, 30, .7]], '지구 곳곳의 컴퓨터와 휴대전화를 하나로 이어 주는 거대한 연결망이에요'],
+          ['city', [['kidStand', 66, 192, .9, '#8fc9ff'], ['furni', 66, 132, 1.05, 'phone'], ['kidStand', 244, 192, .9, '#ffd166'], ['laptop', 282, 132, .85], ['earth', 160, 76, 24], ['netLink', 160, 140, 1.0], ['sparkle', 160, 106, .6]], '집에서도 학교에서도 컴퓨터와 휴대전화가 서로 연결되어 있어요']
+        ]
+      },
+      {
+        word: 'Advertisement', pos: 'noun', en: 'A paid announcement for consumers to see', ko: '광고',
+        art: [
+          ['city', [['billboard', 160, 108, 1.2], ['coin', 252, 86, 1.0], ['coin', 228, 112, .75], ['sparkle', 76, 60, .8]], '돈을 내고 사람들이 많이 보는 곳에 내놓는 알림이에요'],
+          ['city', [['place2', 92, 188, 1.15, 'store'], ['adFlyer', 184, 106, 1.3], ['pose', 250, 192, .95, 'point', '#8fc9ff'], ['sparkle', 236, 64, .8]], '가게 앞에 붙인 광고 종이를 보고 손님이 손가락으로 가리켜요']
+        ]
+      },
+      {
+        word: 'Commercial', pos: 'noun', en: 'An advertisement on television', ko: '텔레비전 광고',
+        art: [
+          ['indoor', [['tvSet', 138, 118, 1.75, 'ad'], ['pose', 252, 192, .95, 'point', '#8fc9ff'], ['sparkle', 252, 78, .8], ['note', 74, 80, .8, '#ffb703']], '텔레비전 방송 사이에 나오는 광고예요'],
+          ['room', [['tvSet', 72, 116, 1.1, 'ad'], ['furni', 222, 178, 1.5, 'sofa'], ['kidSit', 204, 168, .78, '#8fc9ff'], ['kidSit', 246, 168, .78, '#ffd166'], ['sparkle', 146, 70, .8]], '가족이 소파에 앉아 텔레비전 광고를 보고 있어요']
+        ]
+      },
+      {
+        word: 'Journalist', pos: 'noun', en: 'A person who reports the news', ko: '기자',
+        art: [
+          ['city', [['worker', 86, 190, 1.0, 'adult'], ['reportMic', 126, 132, 1.2], ['pose', 222, 192, .95, 'stand', '#ffd166'], ['bubble', 166, 80, 1.1, '#ffffff'], ['clipboard', 268, 168, .85]], '현장에서 사람들에게 이야기를 듣고 기사로 알리는 사람이에요'],
+          ['indoor', [['desk', 160, 156, 1.25], ['newspaper', 122, 114, 1.0], ['docSheet', 204, 108, 1.05], ['reportMic', 254, 132, .95], ['pencil', 164, 110, .85, '#f2a93b', -18]], '취재한 내용을 기사로 써서 신문과 방송으로 전해요']
+        ]
+      },
+      {
+        word: 'Social Media', pos: 'noun', en: 'Media where individuals share news and information', ko: '소셜 미디어, 누리소통망',
+        art: [
+          ['room', [['socialPhone', 160, 118, 1.7, 'feed'], ['heart', 98, 78, .9, '#ff8f8f'], ['heart', 228, 92, .8, '#ffb3c7'], ['heart', 234, 142, .65, '#ffb3c7'], ['sparkle', 88, 148, .8]], '친구들과 사진과 소식을 올리고 함께 나누는 곳이에요'],
+          ['city', [['kidStand', 78, 192, .9, '#8fc9ff'], ['furni', 78, 132, 1.0, 'phone'], ['kidStand', 244, 192, .9, '#ffd166'], ['furni', 244, 132, 1.0, 'phone'], ['netLink', 160, 136, 1.0], ['photo', 130, 82, .8], ['photo', 192, 82, .8], ['heart', 160, 52, .8, '#ff8f8f']], '친구에게 사진을 보내고 서로 마음을 눌러 주며 소식을 나눠요']
+        ]
+      },
+      {
+        word: 'To Go Viral', pos: 'verb', en: 'When some media becomes very popular very quickly', ko: '입소문을 타고 빠르게 퍼지다',
+        art: [
+          ['city', [['socialPhone', 128, 122, 1.55, 'hot'], ['flame', 128, 58, 1.0], ['heart', 62, 90, .85, '#ff8f8f'], ['heart', 206, 80, .8, '#ffb3c7'], ['heart', 236, 118, .65, '#ffb3c7'], ['arrowUp', 220, 156, 1.1, '#e8563f'], ['speed', 76, 152, .9]], '한 장면이 순식간에 퍼져 나가 많은 사람이 함께 보고 있어요'],
+          ['sky', [['ride', 110, 170, 1.3, 'rocket'], ['heart', 196, 92, 1.0, '#ff8f8f'], ['heart', 242, 122, .8, '#ffb3c7'], ['sparkle', 76, 74, .85], ['arrowUp', 216, 148, 1.0, '#e8563f'], ['speed', 66, 132, .9]], '짧은 시간에 엄청나게 인기를 얻어 하늘로 날아오르듯 퍼져요']
+        ]
+      }
+    ]
+  };
+
+  /* =========================================================================
      📝 숙제단어 261203 — 7-3 Spelling List, 시험 12월 3일 (12단어)
      The words and the English meanings are exactly what the worksheet says.
      ========================================================================= */
@@ -7112,7 +7344,7 @@
     { id: 'toeic1', label: '토익 베이직', short: '베이직', emoji: '💼', words: [] },
     { id: 'toeic2', label: '토익 600', short: '600', emoji: '🗂️', words: [] }
   ];
-  const PACKS = [buildGradePack(DEC10_DEF), buildGradePack(DEC14_DEF), buildGradePack(DEC03_DEF), buildGradePack(DEC07_DEF), buildSciencePack(DEC30_DEF), buildGradePack(NOV26_DEF), buildSciencePack(NOV23_DEF), { id: '261120', label: '261120', short: '261120', emoji: '📸', words: BUILTIN }]
+  const PACKS = [buildGradePack(JAN04_DEF), buildGradePack(DEC10_DEF), buildGradePack(DEC14_DEF), buildGradePack(DEC03_DEF), buildGradePack(DEC07_DEF), buildSciencePack(DEC30_DEF), buildGradePack(NOV26_DEF), buildSciencePack(NOV23_DEF), { id: '261120', label: '261120', short: '261120', emoji: '📸', words: BUILTIN }]
     .concat(MIDDLE_PACK_DEFS.map(buildGradePack))
     .concat(HIGH_PACK_DEFS.map(buildGradePack))
     .concat(TOEIC_STUBS)
@@ -7122,7 +7354,7 @@
 
   /* Two levels on Home: a big category, then the packs inside it. */
   const CATEGORIES = [
-    { id: 'homework', label: '숙제단어', emoji: '📝', packs: ['261210', '261214', '261203', '261207', '261130', '261126', '261123', '261120'] },
+    { id: 'homework', label: '숙제단어', emoji: '📝', packs: ['270104', '261210', '261214', '261203', '261207', '261130', '261126', '261123', '261120'] },
     { id: 'elem', label: '초등단어', emoji: '🌱', packs: ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'] },
     { id: 'mid', label: '중등단어', emoji: '📘', packs: ['m1', 'm2', 'm3'] },
     { id: 'high', label: '고등단어', emoji: '🎓', packs: ['h1', 'h2', 'h3'] },
@@ -7276,10 +7508,11 @@
   const K_PACK = 'wg_pack_v1';
   const K_CAT = 'wg_cat_v1';
   const K_DAY = 'wg_day_v1';
-  const DEFAULT_PACK = '261210';
+  const DEFAULT_PACK = '270104';
   const K_PACK_MOVED = 'wg_pack_moved_261130';
   const K_PACK_MOVED_NEW = 'wg_pack_moved_261203';
   const K_PACK_MOVED_261210 = 'wg_pack_moved_261210';
+  const K_PACK_MOVED_270104 = 'wg_pack_moved_270104';
 
   /* older devices saved a pack name, not a yymmdd id */
   const LEGACY_PACK = { today: '261120', photo: '261120', nov23: '261123' };
@@ -7327,6 +7560,12 @@
       saved = DEFAULT_PACK;
       store.set(K_PACK, saved);
       store.set(K_PACK_MOVED_261210, true);
+    }
+    /* and a device still on the December 10th default follows the January list once */
+    if (saved === '261210' && !store.get(K_PACK_MOVED_270104, false)) {
+      saved = DEFAULT_PACK;
+      store.set(K_PACK, saved);
+      store.set(K_PACK_MOVED_270104, true);
     }
 
     let savedCat = store.get(K_CAT, '');
@@ -8447,6 +8686,18 @@
     'feasting': ['The hall was full of music, laughter and [____] on the holiday night.', '음식'],
     'tinsel': ['She wrapped shiny [____] around the tree to make it sparkle.', '장식'],
     'whimsical': ['His story about a flying cat and a talking moon was funny and [____].', '이야기'],
+
+    /* 🪐 숙제단어 270104 — 1월 미디어 테마 */
+    'media': ['Television, newspapers and magazines are all examples of [____].', '매체'],
+    'news': ['We watch the evening program to learn the latest [____] about the world.', '소식'],
+    'computer': ['She uses a [____] at home to write her report and play games.', '전자기기'],
+    'website': ['Our school puts photos and notices on its [____] for everyone to see.', '인터넷'],
+    'internet': ['The [____] connects computers all over the world so people can share information.', '연결망'],
+    'advertisement': ['The shop put a big [____] in the newspaper to tell people about its sale.', '광고'],
+    'commercial': ['During the break, a funny [____] for a new snack drink came on TV.', '방송 광고'],
+    'journalist': ['The [____] asked people questions and wrote an article for the newspaper.', '직업'],
+    'social media': ['Many people share their photos and daily stories with friends on [____].', '소통'],
+    'to go viral': ['The funny dance video began to [____] after millions of people shared it in one day.', '유행'],
 
     /* 📝 261123 — 과학 */
     'volcano': ['In the science book, a big [____] threw red smoke into the sky.', '과학'],
@@ -10072,6 +10323,8 @@
     const box = $('#hangBlanks');
     if (!box) return;
     box.innerHTML = '';
+    /* a long word or a two-word answer (Social Media, To Go Viral) stays on one line */
+    box.classList.toggle('long', String(HANG.word).length >= 11);
     String(HANG.word).split('').forEach(ch => {
       const b = document.createElement('span');
       b.className = 'b';
